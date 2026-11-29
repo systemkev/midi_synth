@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Thu Nov 26 10:12:40 2026
+| Date         : Sat Nov 28 16:33:02 2026
 | Host         : Jerry running 64-bit major release  (build 9200)
 | Command      : check_timing -verbose -file obj/post_synth_check_timing.rpt
 | Design       : top_level
@@ -20,7 +20,7 @@ Table of Contents
 3. checking pulse_width_clock (0)
 4. checking unconstrained_internal_endpoints (0)
 5. checking no_input_delay (2)
-6. checking no_output_delay (5)
+6. checking no_output_delay (4)
 7. checking multiple_clock (0)
 8. checking generated_clocks (0)
 9. checking loops (0)
@@ -60,15 +60,14 @@ uart_rx
  There are 0 input ports with no input delay but user has a false path constraint.
 
 
-6. checking no_output_delay (5)
+6. checking no_output_delay (4)
 -------------------------------
- There are 5 ports with no output delay specified. (HIGH)
+ There are 4 ports with no output delay specified. (HIGH)
 
 I2S2_LRCLK
 I2S2_MCLK
 I2S2_SCLK
 I2S2_SDIN
-uart_tx
 
  There are 0 ports with no output delay but user has a false path constraint
 

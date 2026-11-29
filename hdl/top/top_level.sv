@@ -170,141 +170,192 @@ module top_level (
     end 
     
     // 261.63 Hz at ~96 kHz sample rate
-    logic signed [23:0] sine, pulse, triangle, saw;
-    logic osc_vld;
+    logic signed [23:0] sine_1, pulse_1, triangle_1, saw_1;
+    logic signed [23:0] sine_2, pulse_2, triangle_2, saw_2;
+    logic osc1_vld, osc2_vld;
     vco vco_1 (
         .clk         (sys_clk),
         .rst         (rst),
         .sample_tick (sample_tick),
         .freq_inc    (freq_inc),
-        .pw          (32768),
-        .osc_sin     (sine),
-        .osc_pulse   (pulse),
-        .osc_saw     (saw),
-        .osc_tri     (triangle),
-        .osc_vld     (osc_vld),
+        .pw          (32000), 
+        .osc_sin     (sine_1),
+        .osc_pulse   (pulse_1),
+        .osc_saw     (saw_1),
+        .osc_tri     (triangle_1),
+        .osc_vld     (osc1_vld),
         .sync        ()
     );
 
-    logic signed [23:0] vcf_in;
-    logic signed [23:0] vcf_out;
-    logic vcf_out_vld;
-
-    always_comb begin
-        case (waveform_select) 
-            2'd0: begin 
-                vcf_in <= sine;
-            end  
-
-            2'd1 : begin 
-                vcf_in <= pulse;
-            end  
-
-            2'd2 : begin 
-                vcf_in <= saw;
-            end  
-
-            2'd3 : begin 
-                vcf_in <= triangle;
-            end  
-        endcase 
-    end
-
-    vcf vcf_1 (
-        .clk           (sys_clk),
-        .rst           (rst),
-        .audio_in_vld  (osc_vld),
-        .audio_in      (vcf_in),
-        .cutoff        (cutoff),
-        .resonance     (resonance),
-        .filter_mode   (filter_mode),
-        .audio_out_vld (vcf_out_vld),
-        .audio_out     (vcf_out)
+    vco vco_2 (
+        .clk         (sys_clk),
+        .rst         (rst),
+        .sample_tick (sample_tick),
+        .freq_inc    (freq_inc),
+        .pw          (32000),
+        .osc_sin     (sine_2),
+        .osc_pulse   (pulse_2),
+        .osc_saw     (saw_2),
+        .osc_tri     (triangle_2),
+        .osc_vld     (osc2_vld),
+        .sync        ()
     );
+
+    logic signed [23:0] noise;
+
+    noise u_noise (
+        .clk       (sys_clk),
+        .rst       (rst),
+        .osc_noise (noise)
+    );
+
+    logic signed [23:0] vco_mix_out;
+    logic vco_mix_vld;
+
+    vco_mixer u_vco_mixer (
+        .clk            (sys_clk),
+        .rst            (rst),
+        .vco_vld        (osc1_vld),
+        .vco1_sine      (sine_1),
+        .vco1_saw       (saw_1),
+        .vco1_pulse     (pulse_1),
+        .vco1_triangle  (triangle_1),
+        .vco2_sine      (sine_2),
+        .vco2_saw       (saw_2),
+        .vco2_pulse     (pulse_2),
+        .vco2_triangle  (triangle_2),
+        .noise          ('0),
+        .vco1_x         (0), // CHANGE BACK
+        .vco1_y         (0),  // CHANGE BACK
+        .vco2_x         (0), // CHANGE BACK
+        .vco2_y         (0), // CHANGE BACK
+        .vco1_gain      ('1),
+        .vco2_gain      ('1),
+        .noise_gain     (0),// CHANGE BACK
+        .audio_vld      (vco_mix_vld),
+        .audio_out      (vco_mix_out)
+    );
+
+    // logic signed [23:0] vcf_in;
+    // logic signed [23:0] vcf_out;
+    // logic vcf_out_vld;
+
+    // always_comb begin
+    //     case (waveform_select) 
+    //         2'd0: begin 
+    //             vcf_in <= sine;
+    //         end  
+
+    //         2'd1 : begin 
+    //             vcf_in <= pulse;
+    //         end  
+
+    //         2'd2 : begin 
+    //             vcf_in <= saw;
+    //         end  
+
+    //         2'd3 : begin 
+    //             vcf_in <= triangle;
+    //         end  
+    //     endcase 
+    // end
+
+    // vcf vcf_1 (
+    //     .clk           (sys_clk),
+    //     .rst           (rst),
+    //     .audio_in_vld  (osc_vld),
+    //     .audio_in      (vcf_in),
+    //     .cutoff        (cutoff),
+    //     .resonance     (resonance),
+    //     .filter_mode   (filter_mode),
+    //     .audio_out_vld (vcf_out_vld),
+    //     .audio_out     (vcf_out)
+    // );
 
     logic signed [23:0] vca_out;
     logic vca_out_vld;
     vca vca_1 (
         .clk           (sys_clk),
         .rst           (rst),
-        .audio_in_vld  (vcf_out_vld),
-        .audio_in      (vcf_out),
-        .gain          (master_gain),
+        .audio_in_vld  (vco_mix_vld),
+        .audio_in      (vco_mix_out),
+        .gain          ('1),
         .audio_out_vld (vca_out_vld),
         .audio_out     (vca_out)
     );
 
     
-    // Capture 512 consecutive samples, then transmit at 115200 baud.
-    // Packet: 4-byte header + 512 * 9 bytes (3 signed 24-bit signals).
+    // // Capture 512 consecutive samples, then transmit at 115200 baud.
+    // // Packet: 4-byte header + 512 * 9 bytes (3 signed 24-bit signals).
 
-    localparam logic [31:0] SYNC_WORD = 32'hA55AC33C;
-    typedef enum logic [1:0] {CAPTURE, HEADER, LOAD, SEND} debug_state_t;
+    // localparam logic [31:0] SYNC_WORD = 32'hA55AC33C;
+    // typedef enum logic [1:0] {CAPTURE, HEADER, LOAD, SEND} debug_state_t;
 
-    (* ram_style = "block" *) logic [71:0] debug_mem [0:511];
-    logic [71:0] tx_word;
-    logic [8:0] wr_addr, rd_addr;
-    logic [1:0] header_idx;
-    logic [3:0] byte_idx;
-    logic [7:0] tx_data;
-    logic tx_ready;
-    debug_state_t debug_state;
+    // (* ram_style = "block" *) logic [71:0] debug_mem [0:511];
+    // logic [71:0] tx_word;
+    // logic [8:0] wr_addr, rd_addr;
+    // logic [1:0] header_idx;
+    // logic [3:0] byte_idx;
+    // logic [7:0] tx_data;
+    // logic tx_ready;
+    // debug_state_t debug_state;
 
-    wire tx_valid = (debug_state == HEADER || debug_state == SEND);
+    // wire tx_valid = (debug_state == HEADER || debug_state == SEND);
 
-    assign tx_data = (debug_state == HEADER) ?
-        SYNC_WORD[31 - 8*header_idx -: 8] :
-        tx_word[71 - 8*byte_idx -: 8];
+    // assign tx_data = (debug_state == HEADER) ?
+    //     SYNC_WORD[31 - 8*header_idx -: 8] :
+    //     tx_word[71 - 8*byte_idx -: 8];
 
-    always_ff @(posedge sys_clk) begin
-        if (rst) begin
-            debug_state <= CAPTURE;
-            wr_addr <= 0;
-            rd_addr <= 0;
-            header_idx <= 0;
-            byte_idx <= 0;
-            tx_word <= 0;
-        end else begin
-            case (debug_state)
-                CAPTURE: if (sample_tick) begin
-                    debug_mem[wr_addr] <= {vcf_in, vcf_out, vca_out};
-                    if (wr_addr == 9'd511) begin
-                        wr_addr <= 0;
-                        header_idx <= 0;
-                        debug_state <= HEADER;
-                    end else wr_addr <= wr_addr + 1'b1;
-                end
+    // always_ff @(posedge sys_clk) begin
+    //     if (rst) begin
+    //         debug_state <= CAPTURE;
+    //         wr_addr <= 0;
+    //         rd_addr <= 0;
+    //         header_idx <= 0;
+    //         byte_idx <= 0;
+    //         tx_word <= 0;
+    //     end else begin
+    //         case (debug_state)
+    //             CAPTURE: if (sample_tick) begin
+    //                 debug_mem[wr_addr] <= {vco_mix_out, 24'sd0, vca_out};
+    //                 //debug_mem[wr_addr] <= {vcf_in, vcf_out, vca_out};
+    //                 if (wr_addr == 9'd511) begin
+    //                     wr_addr <= 0;
+    //                     header_idx <= 0;
+    //                     debug_state <= HEADER;
+    //                 end else wr_addr <= wr_addr + 1'b1;
+    //             end
 
-                HEADER: if (tx_ready) begin
-                    if (header_idx == 2'd3) begin
-                        rd_addr <= 0;
-                        debug_state <= LOAD;
-                    end else header_idx <= header_idx + 1'b1;
-                end
+    //             HEADER: if (tx_ready) begin
+    //                 if (header_idx == 2'd3) begin
+    //                     rd_addr <= 0;
+    //                     debug_state <= LOAD;
+    //                 end else header_idx <= header_idx + 1'b1;
+    //             end
 
-                LOAD: begin
-                    tx_word <= debug_mem[rd_addr];
-                    byte_idx <= 0;
-                    debug_state <= SEND;
-                end
+    //             LOAD: begin
+    //                 tx_word <= debug_mem[rd_addr];
+    //                 byte_idx <= 0;
+    //                 debug_state <= SEND;
+    //             end
 
-                SEND: if (tx_ready) begin
-                    if (byte_idx == 4'd8) begin
-                        if (rd_addr == 9'd511) debug_state <= CAPTURE;
-                        else begin
-                            rd_addr <= rd_addr + 1'b1;
-                            debug_state <= LOAD;
-                        end
-                    end else byte_idx <= byte_idx + 1'b1;
-                end
-            endcase
-        end
-    end
+    //             SEND: if (tx_ready) begin
+    //                 if (byte_idx == 4'd8) begin
+    //                     if (rd_addr == 9'd511) debug_state <= CAPTURE;
+    //                     else begin
+    //                         rd_addr <= rd_addr + 1'b1;
+    //                         debug_state <= LOAD;
+    //                     end
+    //                 end else byte_idx <= byte_idx + 1'b1;
+    //             end
+    //         endcase
+    //     end
+    // end
 
-    uart_tx #(.CLK_HZ(98_297_872), .BAUD(115_200)) u_debug_uart (
-        .i_clk(sys_clk), .i_rst(rst), .i_valid(tx_valid),
-        .i_data(tx_data), .o_ready(tx_ready), .o_tx(uart_tx), .o_done()
-    );
+    // uart_tx #(.CLK_HZ(98_297_872), .BAUD(115_200)) u_debug_uart (
+    //     .i_clk(sys_clk), .i_rst(rst), .i_valid(tx_valid),
+    //     .i_data(tx_data), .o_ready(tx_ready), .o_tx(uart_tx), .o_done()
+    // );
 
 
     // I2S transmitter

@@ -32,30 +32,35 @@ module midi_cc_decoder (
 
                     case (midi_data1) 
                         8'h46 : begin 
-                            param_addr  <= 8'h30;
+                            param_addr <= 8'h0;
                         end 
 
                         8'h47 : begin 
-                            param_addr  <= 8'h10;
+                            param_addr <= 8'h1;
                         end
 
                         8'h48 : begin 
-                            param_addr  <= 8'h11;
+                            param_addr <= 8'h2;
                         end
 
                         8'h49 : begin 
-                            param_addr      <= 8'h12;
-                            if (midi_data2 < 8'd43)
-                                param_data[1:0] <= 2'b00; // Low-pass
-                            else if (midi_data2 < 8'd85)
-                                param_data[1:0] <= 2'b01; // High-pass
-                            else
-                                param_data[1:0] <= 2'b10; // Band-pass
+                            param_addr <= 8'h3;
                         end
 
                         8'h4A : begin 
-                            param_addr <= 8'h21;
-                            param_data[1:0] <= midi_data2[6:5];
+                            param_addr <= 8'h4;
+                        end 
+
+                        8'h4B : begin 
+                            param_addr <= 8'h5;
+                        end 
+
+                        8'h4C : begin 
+                            param_addr <= 8'h6;
+                        end 
+
+                        8'h4D : begin 
+                            param_addr <= 8'h7;
                         end 
 
                         default : begin 
