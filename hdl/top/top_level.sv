@@ -287,10 +287,10 @@ module top_level (
         .clk            (sys_clk),
         .rst            (rst),
 
-        .attack         (1),
-        .decay          (1),
-        .sustain        (1),
-        .release_i      (1),
+        .attack         (filter_attack[15:9]),
+        .decay          (filter_decay[15:9]),
+        .sustain        (filter_sustain[15:9]),
+        .release_i      (filter_release[15:9]),
 
         .note_on_pulse  (note_on_pulse),
         .note_off_pulse (note_off_pulse),

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date             : Fri Dec  4 16:28:43 2026
+| Date             : Sat Dec  5 12:27:37 2026
 | Host             : Jerry running 64-bit major release  (build 9200)
 | Command          : report_power -file obj/post_route_power.rpt
 | Design           : top_level
@@ -52,15 +52,15 @@ Table of Contents
 +----------------+-----------+----------+-----------+-----------------+
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
-| Clocks         |     0.002 |        5 |       --- |             --- |
-| Slice Logic    |     0.004 |     1111 |       --- |             --- |
-|   LUT as Logic |     0.004 |      572 |     32600 |            1.75 |
-|   CARRY4       |    <0.001 |       87 |      8150 |            1.07 |
-|   Register     |    <0.001 |      269 |     65200 |            0.41 |
-|   F7/F8 Muxes  |    <0.001 |        2 |     32600 |           <0.01 |
+| Clocks         |     0.003 |        5 |       --- |             --- |
+| Slice Logic    |     0.004 |     1324 |       --- |             --- |
+|   LUT as Logic |     0.004 |      686 |     32600 |            2.10 |
+|   CARRY4       |    <0.001 |       91 |      8150 |            1.12 |
+|   Register     |    <0.001 |      317 |     65200 |            0.49 |
+|   F7/F8 Muxes  |    <0.001 |        7 |     32600 |            0.02 |
 |   Others       |     0.000 |       25 |       --- |             --- |
-| Signals        |     0.006 |     1359 |       --- |             --- |
-| Block RAM      |     0.002 |      3.5 |        75 |            4.67 |
+| Signals        |     0.005 |     1559 |       --- |             --- |
+| Block RAM      |     0.002 |        4 |        75 |            5.33 |
 | MMCM           |     0.132 |        1 |         5 |           20.00 |
 | DSPs           |     0.008 |       20 |       120 |           16.67 |
 | I/O            |     0.004 |        8 |       210 |            3.81 |
@@ -149,7 +149,7 @@ Table of Contents
 |     inst      |     0.132 |
 |   u_amp_adsr  |     0.001 |
 |   u_noise     |     0.001 |
-|   u_vco_mixer |     0.015 |
+|   u_vco_mixer |     0.014 |
 |   vca_1       |     0.001 |
 +---------------+-----------+
 

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Fri Dec  4 16:28:19 2026
+| Date         : Sat Dec  5 12:27:08 2026
 | Host         : Jerry running 64-bit major release  (build 9200)
 | Command      : report_design_analysis -congestion -timing -complexity -file obj/post_place_design_analysis.rpt
 | Design       : top_level
@@ -20,38 +20,38 @@ Table of Contents
 1. Setup Path Characteristics 1-1
 ---------------------------------
 
-+---------------------------+---------------------------------------------------------------------------------------------------------+
-|      Characteristics      |                                                 Path #1                                                 |
-+---------------------------+---------------------------------------------------------------------------------------------------------+
-| Requirement               | 10.173                                                                                                  |
-| Path Delay                | 8.681                                                                                                   |
-| Logic Delay               | 3.267(38%)                                                                                              |
-| Net Delay                 | 5.414(62%)                                                                                              |
-| Clock Skew                | -0.109                                                                                                  |
-| Slack                     | 0.708                                                                                                   |
-| Clock Uncertainty         | 0.109                                                                                                   |
-| Clock Relationship        | Safely Timed                                                                                            |
-| Clock Delay Group         | Same Clock                                                                                              |
-| Logic Levels              | 9                                                                                                       |
-| Routes                    | NA                                                                                                      |
-| Logical Path              | DSP48E1/CLK-(2)-LUT3-(2)-LUT4-(1)-CARRY4-LUT2-(1)-CARRY4-(1)-CARRY4-CARRY4-CARRY4-LUT3-(1)-DSP48E1/A[5] |
-| Start Point Clock         | clk_out1_clk_wiz_0                                                                                      |
-| End Point Clock           | clk_out1_clk_wiz_0                                                                                      |
-| DSP Block                 | Seq                                                                                                     |
-| RAM Registers             | None-None                                                                                               |
-| IO Crossings              | 0                                                                                                       |
-| Config Crossings          | 0                                                                                                       |
-| SLR Crossings             | 0                                                                                                       |
-| PBlocks                   | 0                                                                                                       |
-| High Fanout               | 2                                                                                                       |
-| ASYNC REG                 | 0                                                                                                       |
-| Dont Touch                | 0                                                                                                       |
-| Mark Debug                | 0                                                                                                       |
-| Start Point Pin Primitive | DSP48E1/CLK                                                                                             |
-| End Point Pin Primitive   | DSP48E1/A[5]                                                                                            |
-| Start Point Pin           | vco2_w_gain1/CLK                                                                                        |
-| End Point Pin             | audio_out_reg/A[5]                                                                                      |
-+---------------------------+---------------------------------------------------------------------------------------------------------+
++---------------------------+--------------------------------------------------------------------------------------------------------+
+|      Characteristics      |                                                 Path #1                                                |
++---------------------------+--------------------------------------------------------------------------------------------------------+
+| Requirement               | 10.173                                                                                                 |
+| Path Delay                | 9.067                                                                                                  |
+| Logic Delay               | 4.251(47%)                                                                                             |
+| Net Delay                 | 4.816(53%)                                                                                             |
+| Clock Skew                | 0.013                                                                                                  |
+| Slack                     | 0.560                                                                                                  |
+| Clock Uncertainty         | 0.109                                                                                                  |
+| Clock Relationship        | Safely Timed                                                                                           |
+| Clock Delay Group         | Same Clock                                                                                             |
+| Logic Levels              | 8                                                                                                      |
+| Routes                    | NA                                                                                                     |
+| Logical Path              | RAMB18E1/CLKBWRCLK-(2)-LUT2-(1)-CARRY4-CARRY4-CARRY4-LUT4-(1)-LUT5-(18)-LUT6-(2)-LUT6-(1)-DSP48E1/B[8] |
+| Start Point Clock         | clk_out1_clk_wiz_0                                                                                     |
+| End Point Clock           | clk_out1_clk_wiz_0                                                                                     |
+| DSP Block                 | Seq                                                                                                    |
+| RAM Registers             | DO_REG(0)-None                                                                                         |
+| IO Crossings              | 0                                                                                                      |
+| Config Crossings          | 0                                                                                                      |
+| SLR Crossings             | 0                                                                                                      |
+| PBlocks                   | 0                                                                                                      |
+| High Fanout               | 18                                                                                                     |
+| ASYNC REG                 | 0                                                                                                      |
+| Dont Touch                | 0                                                                                                      |
+| Mark Debug                | 0                                                                                                      |
+| Start Point Pin Primitive | RAMB18E1/CLKBWRCLK                                                                                     |
+| End Point Pin Primitive   | DSP48E1/B[8]                                                                                           |
+| Start Point Pin           | release_r_reg_rep/CLKBWRCLK                                                                            |
+| End Point Pin             | audio_out_reg/B[8]                                                                                     |
++---------------------------+--------------------------------------------------------------------------------------------------------+
 * Bounding box calculated as % of dimensions for the target device (188, 300)
 
 

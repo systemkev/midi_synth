@@ -1,0 +1,204 @@
+module voice (
+    // system
+    input  logic              clk,
+    input  logic              rst_n,
+    input  logic              sample_tick,
+
+    // note & pitch control
+    input  logic [6:0]        midi_input,
+    input  logic [6:0]        velocity,
+    input  logic              note_on_pulse,
+    input  logic              note_off_pulse,
+    input  logic [15:0]       glide_time,
+    input  logic [13:0]       pitch_bend,
+    input  logic signed [15:0] detune,      
+
+    // LFOs & modulation matrix
+    input  logic [15:0]       lfo1_rate,
+    input  logic [2:0]        wave1_sel,
+    input  logic [15:0][15:0] lfo1_depth,
+    input  logic [15:0]       lfo2_rate,
+    input  logic [2:0]        wave2_sel,
+    input  logic [15:0][15:0] lfo2_depth,
+
+    // oscillator & mixer base parameters
+    input  logic [15:0]       pw1_base,
+    input  logic [15:0]       pw2_base,
+    input  logic [1:0][15:0]  vco1_wt,
+    input  logic [1:0][15:0]  vco2_wt,
+    input  logic [15:0]       noise_wt,
+
+    // filter base parameters
+    input  logic [15:0]       cutoff_base,
+    input  logic [15:0]       reso_base,
+    input  logic [15:0]       env_depth,
+    input  logic [1:0]        filter_mode,
+
+    // filter ADSR parameters
+    input  logic [15:0]       attack_f,
+    input  logic [15:0]       decay_f,
+    input  logic [15:0]       sustain_f,
+    input  logic [15:0]       release_f,
+
+    // amplitude ADSR parameters
+    input  logic [15:0]       attack_a,
+    input  logic [15:0]       decay_a,
+    input  logic [15:0]       sustain_a,
+    input  logic [15:0]       release_a,
+
+    // amplitude & panning base parameters
+    input  logic [15:0]       gain_base,
+    input  logic [15:0]       base_pan,
+
+    // outputs 
+    output logic signed [23:0] l_aud,           
+    output logic signed [23:0] r_aud,            
+    output logic               vld,
+    output logic               synth_idle
+);
+
+    logic [31:0] midi_note_lut [0:127];
+ 
+    initial begin 
+        $readmemh("mem/midi_phase_inc.mem", midi_note_lut);
+    end 
+
+    logic [6:0]  midi_note;
+    logic [31:0] freq_inc;
+    logic [31:0] freq_inc_read;
+
+    always_ff @(posedge clk) begin 
+        freq_inc_read <= midi_note_lut[midi_note];
+        freq_inc <= freq_inc_read;
+    end 
+
+    always_ff @(posedge clk) begin 
+        if (rst) begin 
+            midi_note <= 64;
+        end else begin 
+            if (note_on_pulse) begin
+                midi_note <= midi_input;
+            end 
+        end 
+    end 
+
+    logic signed [23:0] sine_1, pulse_1, triangle_1, saw_1;
+    logic signed [23:0] sine_2, pulse_2, triangle_2, saw_2;
+    logic osc1_vld, osc2_vld;
+
+    vco vco_1 (
+        .clk         (clk),
+        .rst         (rst),
+        .sample_tick (sample_tick),
+        .freq_inc    (freq_inc),
+        .pw          (32000), 
+        .osc_sin     (sine_1),
+        .osc_pulse   (pulse_1),
+        .osc_saw     (saw_1),
+        .osc_tri     (triangle_1),
+        .osc_vld     (osc1_vld),
+        .sync        ()
+    );
+
+    vco vco_2 (
+        .clk         (clk),
+        .rst         (rst),
+        .sample_tick (sample_tick),
+        .freq_inc    (freq_inc),
+        .pw          (32000),
+        .osc_sin     (sine_2),
+        .osc_pulse   (pulse_2),
+        .osc_saw     (saw_2),
+        .osc_tri     (triangle_2),
+        .osc_vld     (osc2_vld),
+        .sync        ()
+    );
+
+    logic signed [23:0] noise;
+
+    noise u_noise (
+        .clk       (clk),
+        .rst       (rst),
+        .osc_noise (noise),
+        .count     (filter_release)
+    );
+
+    
+    logic signed [23:0] noise;
+
+    noise u_noise (
+        .clk       (clk),
+        .rst       (rst),
+        .osc_noise (noise),
+        .count     (filter_release)
+    );
+
+    logic signed [23:0] vco_mix_out;
+    logic vco_mix_vld;
+
+    vco_mixer u_vco_mixer (
+        .clk            (clk),
+        .rst            (rst),
+        .vco_vld        (osc1_vld),
+        .vco1_sine      (sine_1),
+        .vco1_saw       (saw_1),
+        .vco1_pulse     (pulse_1),
+        .vco1_triangle  (triangle_1),
+        .vco2_sine      (sine_2),
+        .vco2_saw       (saw_2),
+        .vco2_pulse     (pulse_2),
+        .vco2_triangle  (triangle_2),
+        .noise          (noise),
+        .vco1_x         (amp_attack), 
+        .vco1_y         (amp_decay), 
+        .vco2_x         (amp_sustain), 
+        .vco2_y         (amp_release), 
+        .vco1_gain      ('1),
+        .vco2_gain      ('1),
+        .noise_gain     ('0),
+        .audio_vld      (vco_mix_vld),
+        .audio_out      (vco_mix_out)
+    );
+
+    adsr u_amp_adsr (
+        .clk            (sys_clk),
+        .rst            (rst),
+
+        .attack         (filter_attack[15:9]),
+        .decay          (filter_decay[15:9]),
+        .sustain        (filter_sustain[15:9]),
+        .release_i      (filter_release[15:9]),
+
+        .note_on_pulse  (note_on_pulse),
+        .note_off_pulse (note_off_pulse),
+        .sample_tick    (sample_tick),
+
+        .env_out        (amp_env),
+        .synth_idle     (amp_env_idle)
+    );
+
+    vcf vcf_1 (
+        .clk           (sys_clk),
+        .rst           (rst),
+        .audio_in_vld  (osc_vld),
+        .audio_in      (vcf_in),
+        .cutoff        (cutoff),
+        .resonance     (resonance),
+        .filter_mode   (filter_mode),
+        .audio_out_vld (vcf_out_vld),
+        .audio_out     (vcf_out)
+    );
+
+    logic signed [23:0] vca_out;
+    logic vca_out_vld;
+    vca vca_1 (
+        .clk           (sys_clk),
+        .rst           (rst),
+        .audio_in_vld  (vco_mix_vld),
+        .audio_in      (vco_mix_out),
+        .gain          (amp_env),
+        .audio_out_vld (vca_out_vld),
+        .audio_out     (vca_out)
+    );
+
+endmodule

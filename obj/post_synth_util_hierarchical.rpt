@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Fri Dec  4 16:28:00 2026
+| Date         : Sat Dec  5 12:26:48 2026
 | Host         : Jerry running 64-bit major release  (build 9200)
 | Command      : report_utilization -file obj/post_synth_util_hierarchical.rpt -hierarchical -hierarchical_depth 4 -hierarchical_min_primitive_count 0
 | Design       : top_level
@@ -22,20 +22,20 @@ Table of Contents
 +---------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
 |       Instance      |       Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
 +---------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
-| top_level           |             (top) |        652 |        652 |       0 |    0 | 269 |      3 |      1 |         20 |
-|   (top_level)       |             (top) |          0 |          0 |       0 |    0 |   8 |      0 |      1 |          0 |
+| top_level           |             (top) |        773 |        773 |       0 |    0 | 317 |      3 |      2 |         20 |
+|   (top_level)       |             (top) |          0 |          0 |       0 |    0 |  15 |      0 |      2 |          0 |
 |   clk_wiz           |         clk_wiz_0 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
 |     inst            | clk_wiz_0_clk_wiz |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
-|   i2s_tx            |   i2s_transmitter |         17 |         17 |       0 |    0 |  11 |      0 |      0 |          0 |
-|   u_amp_adsr        |              adsr |        144 |        144 |       0 |    0 |  28 |      0 |      0 |          0 |
-|   u_midi_cc_decoder |   midi_cc_decoder |          3 |          3 |       0 |    0 |  11 |      0 |      0 |          0 |
-|   u_midi_parser     |       midi_parser |         20 |         20 |       0 |    0 |  24 |      0 |      0 |          0 |
+|   i2s_tx            |   i2s_transmitter |         14 |         14 |       0 |    0 |  11 |      0 |      0 |          0 |
+|   u_amp_adsr        |              adsr |        228 |        228 |       0 |    0 |  48 |      0 |      0 |          0 |
+|   u_midi_cc_decoder |   midi_cc_decoder |          4 |          4 |       0 |    0 |  11 |      0 |      0 |          0 |
+|   u_midi_parser     |       midi_parser |         35 |         35 |       0 |    0 |  24 |      0 |      0 |          0 |
 |   u_noise           |             noise |         37 |         37 |       0 |    0 |  48 |      0 |      0 |          0 |
-|   u_param_mgr       | parameter_manager |          4 |          4 |       0 |    0 |  40 |      0 |      0 |          0 |
-|   u_vco_mixer       |         vco_mixer |        273 |        273 |       0 |    0 |   3 |      0 |      0 |         19 |
-|   uart_receiver     |           uart_rx |         41 |         41 |       0 |    0 |  36 |      0 |      0 |          0 |
-|   vca_1             |               vca |         11 |         11 |       0 |    0 |   0 |      0 |      0 |          1 |
-|   vco_1             |               vco |        106 |        106 |       0 |    0 |  60 |      3 |      0 |          0 |
+|   u_param_mgr       | parameter_manager |         25 |         25 |       0 |    0 |  61 |      0 |      0 |          0 |
+|   u_vco_mixer       |         vco_mixer |        275 |        275 |       0 |    0 |   3 |      0 |      0 |         19 |
+|   uart_receiver     |           uart_rx |         40 |         40 |       0 |    0 |  36 |      0 |      0 |          0 |
+|   vca_1             |               vca |         14 |         14 |       0 |    0 |   0 |      0 |      0 |          1 |
+|   vco_1             |               vco |        105 |        105 |       0 |    0 |  60 |      3 |      0 |          0 |
 +---------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
 
 

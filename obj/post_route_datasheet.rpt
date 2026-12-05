@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Fri Dec  4 16:28:48 2026
+| Date         : Sat Dec  5 12:27:40 2026
 | Host         : Jerry running 64-bit major release  (build 9200)
 | Command      : report_datasheet -file obj/post_route_datasheet.rpt
 | Design       : top_level
@@ -14,13 +14,13 @@ Data Sheet Report
 
 Input Ports Setup/Hold
 
------------+----------+----------+-------+---------------+---------+---------------+---------+--------------------+
-Reference  | Input    | IO Reg   | Delay |     Setup(ns) | Process |      Hold(ns) | Process | Internal           |
-Clock      | Port     | Type     | Type  | to Clk (Edge) | Corner  | to Clk (Edge) | Corner  | Clock              |
------------+----------+----------+-------+---------------+---------+---------------+---------+--------------------+
-clk_100mhz | rst_bttn | RAMB36E1 | -     |    13.553 (r) | SLOW    |    -2.978 (r) | FAST    | clk_out1_clk_wiz_0 |
-clk_100mhz | uart_rx  | FDSE     | -     |     5.165 (r) | SLOW    |    -1.700 (r) | FAST    | clk_out1_clk_wiz_0 |
------------+----------+----------+-------+---------------+---------+---------------+---------+--------------------+
+-----------+----------+---------+-------+---------------+---------+---------------+---------+--------------------+
+Reference  | Input    | IO Reg  | Delay |     Setup(ns) | Process |      Hold(ns) | Process | Internal           |
+Clock      | Port     | Type    | Type  | to Clk (Edge) | Corner  | to Clk (Edge) | Corner  | Clock              |
+-----------+----------+---------+-------+---------------+---------+---------------+---------+--------------------+
+clk_100mhz | rst_bttn | DSP48E1 | -     |    12.251 (r) | SLOW    |    -2.334 (r) | FAST    | clk_out1_clk_wiz_0 |
+clk_100mhz | uart_rx  | FDSE    | -     |     4.541 (r) | SLOW    |    -1.424 (r) | FAST    | clk_out1_clk_wiz_0 |
+-----------+----------+---------+-------+---------------+---------+---------------+---------+--------------------+
 
 
 Output Ports Clock-to-out
@@ -29,10 +29,10 @@ Output Ports Clock-to-out
 Reference  | Output     | IO Reg | Delay | Max Clk (Edge) | Process | Min Clk (Edge) | Process | Internal           |
 Clock      | Port       | Type   | Type  |    to port(ns) | Corner  |    to port(ns) | Corner  | Clock              |
 -----------+------------+--------+-------+----------------+---------+----------------+---------+--------------------+
-clk_100mhz | I2S2_LRCLK | FDCE   | -     |      5.805 (r) | SLOW    |      0.954 (r) | FAST    | clk_out1_clk_wiz_0 |
-clk_100mhz | I2S2_MCLK  | FDCE   | -     |      5.875 (r) | SLOW    |      1.039 (r) | FAST    | clk_out1_clk_wiz_0 |
-clk_100mhz | I2S2_SCLK  | FDCE   | -     |      5.360 (r) | SLOW    |      0.757 (r) | FAST    | clk_out1_clk_wiz_0 |
-clk_100mhz | I2S2_SDIN  | FDCE   | -     |      5.334 (r) | SLOW    |      0.728 (r) | FAST    | clk_out1_clk_wiz_0 |
+clk_100mhz | I2S2_LRCLK | FDCE   | -     |      5.978 (r) | SLOW    |      1.065 (r) | FAST    | clk_out1_clk_wiz_0 |
+clk_100mhz | I2S2_MCLK  | FDCE   | -     |      6.576 (r) | SLOW    |      1.342 (r) | FAST    | clk_out1_clk_wiz_0 |
+clk_100mhz | I2S2_SCLK  | FDCE   | -     |      6.137 (r) | SLOW    |      1.160 (r) | FAST    | clk_out1_clk_wiz_0 |
+clk_100mhz | I2S2_SDIN  | FDCE   | -     |      5.778 (r) | SLOW    |      0.988 (r) | FAST    | clk_out1_clk_wiz_0 |
 -----------+------------+--------+-------+----------------+---------+----------------+---------+--------------------+
 
 
@@ -42,7 +42,7 @@ Setup between Clocks
 Source     | Destination |  Src:Rise     | Process |  Src:Rise     | Process |  Src:Fall     | Process |  Src:Fall     | Process |
 Clock      | Clock       | Dest:Rise(ns) | Corner  | Dest:Fall(ns) | Corner  | Dest:Rise(ns) | Corner  | Dest:Fall(ns) | Corner  |
 -----------+-------------+---------------+---------+---------------+---------+---------------+---------+---------------+---------+
-clk_100mhz | clk_100mhz  |         9.352 | SLOW    |               |         |               |         |               |         |
+clk_100mhz | clk_100mhz  |         9.366 | SLOW    |               |         |               |         |               |         |
 -----------+-------------+---------------+---------+---------------+---------+---------------+---------+---------------+---------+
 
 
