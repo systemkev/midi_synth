@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Sat Nov 28 16:33:03 2026
+| Date         : Fri Dec  4 16:28:01 2026
 | Host         : Jerry running 64-bit major release  (build 9200)
 | Command      : report_methodology -file obj/post_synth_methodology.rpt
 | Design       : top_level
@@ -34,7 +34,7 @@ Table of Contents
 -----------------
 LUTAR-1#1 Warning
 LUT drives async reset alert  
-LUT cell vco_1/FSM_sequential_state[1]_i_1__1, with 2 or more inputs, drives asynchronous preset/clear pin(s) i2s_sdout_reg_i_19/CLR, i2s_tx/clk_count_reg[0]/CLR,
+LUT cell vco_1/FSM_sequential_state[1]_i_1__1, with 2 or more inputs, drives asynchronous preset/clear pin(s) i2s_sdout_reg_i_16/CLR, i2s_tx/clk_count_reg[0]/CLR,
 i2s_tx/clk_count_reg[1]/CLR, i2s_tx/clk_count_reg[2]/CLR,
 i2s_tx/clk_count_reg[3]/CLR, i2s_tx/clk_count_reg[4]/CLR,
 i2s_tx/clk_count_reg[5]/CLR, i2s_tx/clk_count_reg[6]/CLR,

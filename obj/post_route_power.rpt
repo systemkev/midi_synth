@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date             : Sat Nov 28 16:33:47 2026
+| Date             : Fri Dec  4 16:28:43 2026
 | Host             : Jerry running 64-bit major release  (build 9200)
 | Command          : report_power -file obj/post_route_power.rpt
 | Design           : top_level
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.222        |
+| Total On-Chip Power (W)  | 0.230        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.150        |
+| Dynamic (W)              | 0.158        |
 | Device Static (W)        | 0.072        |
 | Effective TJA (C/W)      | 4.9          |
 | Max Ambient (C)          | 83.9         |
@@ -53,19 +53,19 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.002 |        5 |       --- |             --- |
-| Slice Logic    |     0.002 |      691 |       --- |             --- |
-|   LUT as Logic |     0.002 |      343 |     32600 |            1.05 |
-|   CARRY4       |    <0.001 |       50 |      8150 |            0.61 |
-|   Register     |    <0.001 |      141 |     65200 |            0.22 |
-|   F7/F8 Muxes  |    <0.001 |        3 |     32600 |           <0.01 |
-|   Others       |     0.000 |       19 |       --- |             --- |
-| Signals        |     0.002 |      935 |       --- |             --- |
+| Slice Logic    |     0.004 |     1111 |       --- |             --- |
+|   LUT as Logic |     0.004 |      572 |     32600 |            1.75 |
+|   CARRY4       |    <0.001 |       87 |      8150 |            1.07 |
+|   Register     |    <0.001 |      269 |     65200 |            0.41 |
+|   F7/F8 Muxes  |    <0.001 |        2 |     32600 |           <0.01 |
+|   Others       |     0.000 |       25 |       --- |             --- |
+| Signals        |     0.006 |     1359 |       --- |             --- |
 | Block RAM      |     0.002 |      3.5 |        75 |            4.67 |
 | MMCM           |     0.132 |        1 |         5 |           20.00 |
-| DSPs           |     0.005 |       17 |       120 |           14.17 |
+| DSPs           |     0.008 |       20 |       120 |           16.67 |
 | I/O            |     0.004 |        8 |       210 |            3.81 |
 | Static Power   |     0.072 |          |           |                 |
-| Total          |     0.222 |          |           |                 |
+| Total          |     0.230 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 
@@ -75,7 +75,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.024 |       0.014 |      0.010 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.032 |       0.022 |      0.010 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.086 |       0.073 |      0.013 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.002 |       0.001 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -144,10 +144,12 @@ Table of Contents
 +---------------+-----------+
 | Name          | Power (W) |
 +---------------+-----------+
-| top_level     |     0.150 |
+| top_level     |     0.158 |
 |   clk_wiz     |     0.132 |
 |     inst      |     0.132 |
-|   u_vco_mixer |     0.009 |
+|   u_amp_adsr  |     0.001 |
+|   u_noise     |     0.001 |
+|   u_vco_mixer |     0.015 |
 |   vca_1       |     0.001 |
 +---------------+-----------+
 

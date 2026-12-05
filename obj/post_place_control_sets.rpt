@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Sat Nov 28 16:33:24 2026
+| Date         : Fri Dec  4 16:28:19 2026
 | Host         : Jerry running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file obj/post_place_control_sets.rpt
 | Design       : top_level
@@ -23,8 +23,8 @@ Table of Contents
 +----------------------------------------------------------+-------+
 |                          Status                          | Count |
 +----------------------------------------------------------+-------+
-| Total control sets                                       |    10 |
-|    Minimum number of control sets                        |    10 |
+| Total control sets                                       |    19 |
+|    Minimum number of control sets                        |    19 |
 |    Addition due to synthesis replication                 |     0 |
 |    Addition due to physical synthesis replication        |     0 |
 | Unused register locations in slices containing registers |    27 |
@@ -39,15 +39,15 @@ Table of Contents
 +--------------------+-------+
 |       Fanout       | Count |
 +--------------------+-------+
-| Total control sets |    10 |
+| Total control sets |    19 |
 | >= 0 to < 4        |     2 |
 | >= 4 to < 6        |     1 |
 | >= 6 to < 8        |     2 |
-| >= 8 to < 10       |     2 |
+| >= 8 to < 10       |     8 |
 | >= 10 to < 12      |     0 |
 | >= 12 to < 14      |     0 |
 | >= 14 to < 16      |     0 |
-| >= 16              |     3 |
+| >= 16              |     6 |
 +--------------------+-------+
 * Control sets can be remapped at either synth_design or opt_design
 
@@ -58,31 +58,40 @@ Table of Contents
 +--------------+-----------------------+------------------------+-----------------+--------------+
 | Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
 +--------------+-----------------------+------------------------+-----------------+--------------+
-| No           | No                    | No                     |              27 |           11 |
-| No           | No                    | Yes                    |              11 |            6 |
-| No           | Yes                   | No                     |              34 |           14 |
+| No           | No                    | No                     |              32 |           15 |
+| No           | No                    | Yes                    |              11 |            4 |
+| No           | Yes                   | No                     |              55 |           19 |
 | Yes          | No                    | No                     |               0 |            0 |
 | Yes          | No                    | Yes                    |               1 |            1 |
-| Yes          | Yes                   | No                     |              68 |           20 |
+| Yes          | Yes                   | No                     |             170 |           63 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
 
 
 4. Detailed Control Set Information
 -----------------------------------
 
-+------------------------+-------------------------------------+------------------+------------------+----------------+--------------+
-|      Clock Signal      |            Enable Signal            | Set/Reset Signal | Slice Load Count | Bel Load Count | Bels / Slice |
-+------------------------+-------------------------------------+------------------+------------------+----------------+--------------+
-|  clk_wiz/inst/clk_out1 | i2s_tx/i2s_sdout_i_1_n_0            | vco_1/rst        |                1 |              1 |         1.00 |
-|  clk_wiz/inst/clk_out1 | vco_1/E[0]                          | vco_1/rst        |                2 |              2 |         1.00 |
-|  clk_wiz/inst/clk_out1 | uart_receiver/sys_ex_mode_reg[0]    | vco_1/rst        |                2 |              4 |         2.00 |
-|  clk_wiz/inst/clk_out1 | uart_receiver/o_data_reg[7]_0[0]    | vco_1/rst        |                2 |              7 |         3.50 |
-|  clk_wiz/inst/clk_out1 | u_midi_parser/E[0]                  | vco_1/rst        |                2 |              7 |         3.50 |
-|  clk_wiz/inst/clk_out1 | uart_receiver/o_data[7]_i_1_n_0     | vco_1/rst        |                2 |              8 |         4.00 |
-|  clk_wiz/inst/clk_out1 | u_midi_parser/midi_data2[7]_i_1_n_0 | vco_1/rst        |                2 |              8 |         4.00 |
-|  clk_wiz/inst/clk_out1 |                                     |                  |               11 |             27 |         2.45 |
-|  clk_wiz/inst/clk_out1 | i2s_tx/sample_tick                  | vco_1/rst        |                8 |             32 |         4.00 |
-|  clk_wiz/inst/clk_out1 |                                     | vco_1/rst        |               20 |             45 |         2.25 |
-+------------------------+-------------------------------------+------------------+------------------+----------------+--------------+
++------------------------+-------------------------------------+----------------------------+------------------+----------------+--------------+
+|      Clock Signal      |            Enable Signal            |      Set/Reset Signal      | Slice Load Count | Bel Load Count | Bels / Slice |
++------------------------+-------------------------------------+----------------------------+------------------+----------------+--------------+
+|  clk_wiz/inst/clk_out1 | i2s_tx/i2s_sdout_i_1_n_0            | vco_1/rst                  |                1 |              1 |         1.00 |
+|  clk_wiz/inst/clk_out1 | vco_1/E[0]                          | vco_1/rst                  |                2 |              2 |         1.00 |
+|  clk_wiz/inst/clk_out1 | uart_receiver/sys_ex_mode_reg[0]    | vco_1/rst                  |                2 |              4 |         2.00 |
+|  clk_wiz/inst/clk_out1 | u_midi_parser/note_on_pulse         | vco_1/rst                  |                3 |              7 |         2.33 |
+|  clk_wiz/inst/clk_out1 | u_midi_parser/E[0]                  | vco_1/rst                  |                2 |              7 |         3.50 |
+|  clk_wiz/inst/clk_out1 | uart_receiver/o_data_reg[7]_0[0]    | vco_1/rst                  |                2 |              8 |         4.00 |
+|  clk_wiz/inst/clk_out1 | uart_receiver/o_data[7]_i_1_n_0     | vco_1/rst                  |                2 |              8 |         4.00 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I26               | vco_1/rst                  |                3 |              8 |         2.67 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I21               | vco_1/rst                  |                2 |              8 |         4.00 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I20               | vco_1/rst                  |                4 |              8 |         2.00 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I19               | vco_1/rst                  |                4 |              8 |         2.00 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I22               | vco_1/rst                  |                2 |              8 |         4.00 |
+|  clk_wiz/inst/clk_out1 | u_midi_parser/midi_data2[7]_i_1_n_0 | vco_1/rst                  |                2 |              8 |         4.00 |
+|  clk_wiz/inst/clk_out1 |                                     | u_noise/counter[0]_i_1_n_0 |                4 |             16 |         4.00 |
+|  clk_wiz/inst/clk_out1 | u_amp_adsr/state_reg[1]_0           | i2s_tx/clk_count_reg[6]_2  |               16 |             22 |         1.38 |
+|  clk_wiz/inst/clk_out1 |                                     |                            |               15 |             32 |         2.13 |
+|  clk_wiz/inst/clk_out1 | u_noise/state0_carry__0_n_0         | vco_1/rst                  |                9 |             32 |         3.56 |
+|  clk_wiz/inst/clk_out1 | i2s_tx/sample_tick                  | vco_1/rst                  |                8 |             32 |         4.00 |
+|  clk_wiz/inst/clk_out1 |                                     | vco_1/rst                  |               19 |             50 |         2.63 |
++------------------------+-------------------------------------+----------------------------+------------------+----------------+--------------+
 
 

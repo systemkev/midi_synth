@@ -206,7 +206,8 @@ module top_level (
     noise u_noise (
         .clk       (sys_clk),
         .rst       (rst),
-        .osc_noise (noise)
+        .osc_noise (noise),
+        .count     (filter_release)
     );
 
     logic signed [23:0] vco_mix_out;
@@ -224,14 +225,14 @@ module top_level (
         .vco2_saw       (saw_2),
         .vco2_pulse     (pulse_2),
         .vco2_triangle  (triangle_2),
-        .noise          ('0),
-        .vco1_x         (0), // CHANGE BACK
-        .vco1_y         (0),  // CHANGE BACK
-        .vco2_x         (0), // CHANGE BACK
-        .vco2_y         (0), // CHANGE BACK
+        .noise          (noise),
+        .vco1_x         (amp_attack), 
+        .vco1_y         (amp_decay), 
+        .vco2_x         (amp_sustain), 
+        .vco2_y         (amp_release), 
         .vco1_gain      ('1),
         .vco2_gain      ('1),
-        .noise_gain     (0),// CHANGE BACK
+        .noise_gain     ('0),
         .audio_vld      (vco_mix_vld),
         .audio_out      (vco_mix_out)
     );
@@ -272,6 +273,34 @@ module top_level (
     //     .audio_out     (vcf_out)
     // );
 
+    logic        note_on_pulse, note_off_pulse;
+    logic [15:0] amp_env;
+    logic        amp_env_idle;
+
+    assign note_on_pulse = midi_valid && (midi_status[7:4] == 4'h9) && (midi_data2 != 8'd0);
+
+    assign note_off_pulse = midi_valid &&
+                        ((midi_status[7:4] == 4'h8) ||
+                        ((midi_status[7:4] == 4'h9) && (midi_data2 == 8'd0)));
+
+    adsr u_amp_adsr (
+        .clk            (sys_clk),
+        .rst            (rst),
+
+        .attack         (1),
+        .decay          (1),
+        .sustain        (1),
+        .release_i      (1),
+
+        .note_on_pulse  (note_on_pulse),
+        .note_off_pulse (note_off_pulse),
+        .sample_tick    (sample_tick),
+
+        .env_out        (amp_env),
+        .synth_idle     (amp_env_idle)
+    );
+
+
     logic signed [23:0] vca_out;
     logic vca_out_vld;
     vca vca_1 (
@@ -279,7 +308,7 @@ module top_level (
         .rst           (rst),
         .audio_in_vld  (vco_mix_vld),
         .audio_in      (vco_mix_out),
-        .gain          ('1),
+        .gain          (amp_env),
         .audio_out_vld (vca_out_vld),
         .audio_out     (vca_out)
     );
