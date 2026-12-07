@@ -28,7 +28,7 @@ module midi_cc_decoder (
             if (midi_valid) begin 
                 if (midi_status[7:4] == 4'hB) begin 
                     param_write <= 1'b1;
-                    param_data  <= {midi_data2, 9'b0};
+                    param_data  <= midi_data2;
 
                     case (midi_data1) 
                         8'h46 : begin 

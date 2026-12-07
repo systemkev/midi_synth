@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Sat Dec  5 12:26:50 2026
+| Date         : Mon Dec  7 18:24:22 2026
 | Host         : Jerry running 64-bit major release  (build 9200)
 | Command      : report_methodology -file obj/post_synth_methodology.rpt
 | Design       : top_level
@@ -23,27 +23,39 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max checks: <unlimited>
-             Checks found: 2
+             Checks found: 4
 +---------+----------+--------------------------------------------+--------+
 | Rule    | Severity | Description                                | Checks |
 +---------+----------+--------------------------------------------+--------+
 | LUTAR-1 | Warning  | LUT drives async reset alert               | 1      |
-| SYNTH-6 | Warning  | Timing of a RAM block might be sub-optimal | 1      |
+| SYNTH-6 | Warning  | Timing of a RAM block might be sub-optimal | 3      |
 +---------+----------+--------------------------------------------+--------+
 
 2. REPORT DETAILS
 -----------------
 LUTAR-1#1 Warning
 LUT drives async reset alert  
-LUT cell u_param_mgr/FSM_sequential_state[1]_i_1__1, with 2 or more inputs, drives asynchronous preset/clear pin(s) i2s_sdout_reg_i_12/CLR, i2s_tx/clk_count_reg[0]/CLR,
-i2s_tx/clk_count_reg[1]/CLR, i2s_tx/clk_count_reg[2]/CLR,
-i2s_tx/clk_count_reg[3]/CLR, i2s_tx/clk_count_reg[4]/CLR,
-i2s_tx/clk_count_reg[5]/CLR, i2s_tx/clk_count_reg[6]/CLR,
-i2s_tx/clk_count_reg[7]/CLR, i2s_tx/clk_count_reg[8]/CLR,
-i2s_tx/clk_count_reg[9]/CLR, i2s_tx/i2s_sdout_reg/CLR. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
+LUT cell genblk1[0].nolabel_line273/vco_1/osc_pulse[23]_i_1, with 2 or more inputs, drives asynchronous preset/clear pin(s) i2s_tx/clk_count_reg[0]/CLR, i2s_tx/clk_count_reg[1]/CLR,
+i2s_tx/clk_count_reg[2]/CLR, i2s_tx/clk_count_reg[3]/CLR,
+i2s_tx/clk_count_reg[4]/CLR, i2s_tx/clk_count_reg[5]/CLR,
+i2s_tx/clk_count_reg[6]/CLR, i2s_tx/clk_count_reg[7]/CLR,
+i2s_tx/clk_count_reg[8]/CLR, i2s_tx/clk_count_reg[9]/CLR,
+i2s_tx/i2s_sdout_reg/CLR, i2s_tx/left_reg_reg[0]/CLR,
+i2s_tx/left_reg_reg[10]/CLR, i2s_tx/left_reg_reg[11]/CLR,
+i2s_tx/left_reg_reg[12]/CLR (the first 15 of 35 listed). The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
 Related violations: <none>
 
 SYNTH-6#1 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance decay_r_reg_rep__0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#2 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance genblk1[0].nolabel_line273/u_amp_adsr/attack_r_reg, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#3 Warning
 Timing of a RAM block might be sub-optimal  
 The timing for the instance release_r_reg_rep, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
 Related violations: <none>

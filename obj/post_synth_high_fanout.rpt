@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Sat Dec  5 12:26:53 2026
+| Date         : Mon Dec  7 18:24:26 2026
 | Host         : Jerry running 64-bit major release  (build 9200)
 | Command      : report_high_fanout_nets -timing -load_types -max_nets 50 -file obj/post_synth_high_fanout.rpt
 | Design       : top_level
@@ -14,59 +14,59 @@ High Fan-out Nets Information
 1. Fanout Summary
 -----------------
 
-+-------------------------------------+--------+-------------+-----------------+-----------------+--------------+-----------+--------------+-------+
-| Net Name                            | Fanout | Driver Type | Worst Slack(ns) | Worst Delay(ns) | Clock Enable | Set/Reset | Data & Other | Clock |
-+-------------------------------------+--------+-------------+-----------------+-----------------+--------------+-----------+--------------+-------+
-| u_param_mgr/rst                     |    269 | LUT2        |             inf |           0.800 |            0 |       269 |            0 |     0 |
-| rst_bttn_IBUF                       |     47 | IBUF        |             inf |           0.800 |            0 |         1 |           46 |     0 |
-| vco_1/osc_pulse_reg[23]_0[0]        |     46 | FDRE        |           8.104 |           0.800 |            0 |         0 |           46 |     0 |
-| clk_wiz/inst/locked                 |     46 | MMCME2_ADV  |             inf |           0.800 |            0 |         0 |           46 |     0 |
-| u_midi_parser/note_on_sticky_reg    |     40 | LUT6        |           3.667 |           0.449 |            0 |         0 |           40 |     0 |
-| i2s_tx/clk_count_reg[8]_1           |     37 | LUT5        |           5.284 |           0.800 |           33 |         0 |            4 |     0 |
-| decay_r[6]                          |     35 | FDRE        |           2.509 |           0.741 |            0 |         0 |           35 |     0 |
-| u_amp_adsr/state[0]_i_5_n_0         |     35 | LUT4        |           4.348 |           0.902 |            0 |         0 |           35 |     0 |
-| u_noise/state0_carry__0_n_0         |     33 | CARRY4      |           5.187 |           0.942 |           32 |         0 |            1 |     0 |
-| vco_1/p_0_in[15]                    |     29 | FDRE        |           6.061 |           0.470 |            0 |         0 |           29 |     0 |
-| u_amp_adsr/E[0]                     |     29 | LUT6        |           4.146 |           0.473 |           28 |         0 |            1 |     0 |
-| u_amp_adsr/state_reg_n_0_[1]        |     25 | FDRE        |           5.403 |           0.741 |            0 |         0 |           25 |     0 |
-| u_amp_adsr/state[1]_i_3_n_0         |     25 | LUT2        |           4.997 |           1.111 |            0 |         0 |           25 |     0 |
-| u_amp_adsr/state_reg_n_0_[0]        |     24 | FDRE        |           5.479 |           0.965 |            0 |         0 |           24 |     0 |
-| u_vco_mixer/audio_out2              |     24 | CARRY4      |           2.670 |           0.470 |            0 |         0 |           24 |     0 |
-| decay_r[2]                          |     24 | FDRE        |           2.009 |           0.666 |            0 |         0 |           24 |     0 |
-| decay_r[3]                          |     24 | FDRE        |           1.934 |           0.741 |            0 |         0 |           24 |     0 |
-| decay_r[4]                          |     24 | FDRE        |           2.205 |           0.470 |            0 |         0 |           24 |     0 |
-| u_vco_mixer/audio_out3              |     24 | CARRY4      |           2.763 |           0.470 |            0 |         0 |           24 |     0 |
-| decay_r[5]                          |     24 | FDRE        |           2.364 |           0.311 |            0 |         0 |           24 |     0 |
-| u_amp_adsr/state_reg_n_0_[2]        |     24 | FDRE        |           6.023 |           0.741 |            0 |         0 |           24 |     0 |
-| u_amp_adsr/accumulator[20]_i_2_n_0  |     24 | LUT3        |           1.840 |           0.902 |            0 |         0 |           24 |     0 |
-| u_amp_adsr/state_reg[2]_0           |     23 | LUT6        |           4.112 |           0.800 |           23 |         0 |            0 |     0 |
-| decay_r[1]                          |     23 | FDRE        |           1.870 |           0.806 |            0 |         0 |           23 |     0 |
-| decay_r[0]                          |     22 | FDRE        |           1.712 |           0.965 |            0 |         0 |           22 |     0 |
-| u_midi_parser/state__0[0]           |     22 | FDRE        |           7.652 |           0.741 |            0 |         0 |           22 |     0 |
-| u_vco_mixer/vco1_x_r[0]             |     20 | LUT4        |           7.070 |           0.800 |           20 |         0 |            0 |     0 |
-| u_amp_adsr/state[2]_i_7_n_0         |     18 | LUT5        |           0.971 |           0.419 |            0 |         0 |           18 |     0 |
-| i2s_tx/Q[2]                         |     18 | FDCE        |           4.831 |           0.806 |            0 |         0 |           18 |     0 |
-| u_amp_adsr/state10_in               |     18 | CARRY4      |           1.712 |           0.918 |            0 |         0 |           18 |     0 |
-| vca_1/rst_bttn                      |     18 | LUT2        |             inf |           1.111 |            0 |         0 |           18 |     0 |
-| u_noise/counter[0]_i_1_n_0          |     16 | LUT3        |           5.187 |           0.776 |            0 |        16 |            0 |     0 |
-| u_amp_adsr/accumulator[21]_i_1_n_0  |     16 | LUT4        |           4.163 |           0.776 |            0 |        16 |            0 |     0 |
-| vco_1/osc_pulse_reg[23]_0[1]        |     14 | FDSE        |           8.104 |           0.800 |            0 |         0 |           14 |     0 |
-| u_midi_parser/state__0[1]           |     14 | FDRE        |           7.601 |           0.965 |            0 |         0 |           14 |     0 |
-| vco_1/A[23]                         |     14 | LUT1        |           7.604 |           0.800 |            0 |         0 |           14 |     0 |
-| vco_1/Q[23]                         |     14 | FDRE        |           8.126 |           0.800 |            0 |         0 |           14 |     0 |
-| vco_1/accum_reg[31]_0[23]           |     14 | LUT2        |           7.445 |           0.800 |            0 |         0 |           14 |     0 |
-| i2s_tx/Q[3]                         |     13 | FDCE        |           5.107 |           0.470 |            0 |         0 |           13 |     0 |
-| i2s_sdout_reg_i_12_n_0              |     13 | FDCE        |           6.801 |           0.806 |            0 |         0 |           13 |     0 |
-| u_amp_adsr/amp_env[8]               |     12 | FDRE        |           4.021 |           0.741 |            0 |         0 |           12 |     0 |
-| u_amp_adsr/amp_env[3]               |     12 | FDRE        |           3.610 |           0.470 |            0 |         0 |           12 |     0 |
-| u_amp_adsr/amp_env[2]               |     12 | FDRE        |           3.630 |           0.470 |            0 |         0 |           12 |     0 |
-| u_amp_adsr/amp_env[7]               |     12 | FDRE        |           3.868 |           0.741 |            0 |         0 |           12 |     0 |
-| u_amp_adsr/accumulator_reg_n_0_[5]  |     12 | FDRE        |           3.206 |           0.470 |            0 |         0 |           12 |     0 |
-| u_amp_adsr/amp_env[6]               |     12 | FDRE        |           3.888 |           0.741 |            0 |         0 |           12 |     0 |
-| u_amp_adsr/accumulator_reg_n_0_[0]  |     12 | FDRE        |           3.100 |           0.470 |            0 |         0 |           12 |     0 |
-| u_amp_adsr/accumulator_reg_n_0_[2]  |     12 | FDRE        |           3.233 |           0.470 |            0 |         0 |           12 |     0 |
-| u_param_mgr/filter_attack_reg[13]_0 |     12 | LUT5        |           3.667 |           0.902 |            0 |         0 |           12 |     0 |
-| u_amp_adsr/accumulator_reg_n_0_[3]  |     12 | FDRE        |           3.165 |           0.646 |            0 |         0 |           12 |     0 |
-+-------------------------------------+--------+-------------+-----------------+-----------------+--------------+-----------+--------------+-------+
++-------------------------------------------------------------------+--------+-------------+-----------------+-----------------+--------------+-----------+--------------+-------+
+| Net Name                                                          | Fanout | Driver Type | Worst Slack(ns) | Worst Delay(ns) | Clock Enable | Set/Reset | Data & Other | Clock |
++-------------------------------------------------------------------+--------+-------------+-----------------+-----------------+--------------+-----------+--------------+-------+
+| genblk1[0].nolabel_line273/vco_1/SS[0]                            |    796 | LUT2        |             inf |           1.111 |            0 |       662 |          134 |     0 |
+| i2s_tx/sample_tick                                                |    168 | LUT3        |           4.611 |           0.902 |          152 |         0 |           16 |     0 |
+| genblk1[1].nolabel_line273/u_vco_mixer/pad_channel_reg[2]         |     68 | LUT3        |           7.095 |           0.800 |           68 |         0 |            0 |     0 |
+| nolabel_line142/voice_note_on[1]                                  |     59 | FDRE        |           5.230 |           0.965 |            7 |         0 |           52 |     0 |
+| nolabel_line142/voice_note_on[0]                                  |     57 | FDRE        |           5.090 |           0.965 |            7 |         0 |           50 |     0 |
+| genblk1[1].nolabel_line273/u_amp_adsr/note_on_sticky_reg_0        |     51 | FDRE        |           5.206 |           0.741 |            0 |         0 |           51 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/note_on_sticky_reg_0        |     49 | FDRE        |           4.901 |           0.470 |            0 |         0 |           49 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/state_reg[2]_1[0]           |     40 | LUT6        |           5.339 |           0.473 |           39 |         0 |            1 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/state_reg[2]_0[0]           |     39 | LUT6        |           5.340 |           0.473 |           39 |         0 |            0 |     0 |
+| vco2_gain[8]                                                      |     36 | FDSE        |           8.038 |           0.800 |            0 |         0 |           36 |     0 |
+| u_midi_parser/midi_valid_reg_0                                    |     36 | LUT2        |           5.339 |           0.419 |           32 |         0 |            4 |     0 |
+| genblk1[0].nolabel_line273/u_noise/state_reg[31]_i_1_n_0          |     33 | CARRY4      |           5.286 |           0.942 |           32 |         0 |            1 |     0 |
+| genblk1[1].nolabel_line273/u_noise/state_reg[31]_i_1__0_n_0       |     33 | CARRY4      |           5.286 |           0.942 |           32 |         0 |            1 |     0 |
+| genblk1[0].nolabel_line273/vco_2/p_0_in[15]                       |     29 | FDRE        |           6.061 |           0.470 |            0 |         0 |           29 |     0 |
+| genblk1[0].nolabel_line273/vco_1/p_0_in[15]                       |     29 | FDRE        |           6.061 |           0.470 |            0 |         0 |           29 |     0 |
+| genblk1[1].nolabel_line273/vco_2/p_0_in[15]                       |     29 | FDRE        |           6.061 |           0.470 |            0 |         0 |           29 |     0 |
+| genblk1[1].nolabel_line273/vco_1/p_0_in[15]                       |     29 | FDRE        |           6.061 |           0.470 |            0 |         0 |           29 |     0 |
+| attack_a[6]_i_1_n_0                                               |     28 | LUT3        |           7.666 |           0.473 |           28 |         0 |            0 |     0 |
+| genblk1[0].nolabel_line273/u_vco_mixer/audio_out2                 |     24 | CARRY4      |           2.670 |           0.470 |            0 |         0 |           24 |     0 |
+| genblk1[0].nolabel_line273/u_vco_mixer/audio_out3                 |     24 | CARRY4      |           2.763 |           0.470 |            0 |         0 |           24 |     0 |
+| genblk1[1].nolabel_line273/u_vco_mixer/audio_out3                 |     24 | CARRY4      |           2.763 |           0.470 |            0 |         0 |           24 |     0 |
+| genblk1[1].nolabel_line273/u_vco_mixer/audio_out2                 |     24 | CARRY4      |           2.670 |           0.470 |            0 |         0 |           24 |     0 |
+| genblk1[1].nolabel_line273/vco_2/osc_pulse_reg[23]_0[0]           |     23 | FDRE        |           8.104 |           0.800 |            0 |         0 |           23 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/E[0]                        |     23 | LUT6        |           4.611 |           0.800 |           23 |         0 |            0 |     0 |
+| genblk1[1].nolabel_line273/u_amp_adsr/E[0]                        |     23 | LUT6        |           5.184 |           0.800 |           23 |         0 |            0 |     0 |
+| genblk1[0].nolabel_line273/vco_2/osc_pulse_reg[23]_0[0]           |     23 | FDRE        |           8.104 |           0.800 |            0 |         0 |           23 |     0 |
+| genblk1[0].nolabel_line273/vco_1/osc_pulse_reg[23]_0[0]           |     23 | FDRE        |           8.104 |           0.800 |            0 |         0 |           23 |     0 |
+| genblk1[1].nolabel_line273/vco_1/osc_pulse_reg[23]_0[0]           |     23 | FDRE        |           8.104 |           0.800 |            0 |         0 |           23 |     0 |
+| genblk1[1].nolabel_line273/u_amp_adsr/voice_note_on_reg[1][0]     |     22 | LUT6        |           4.620 |           0.449 |           21 |         0 |            1 |     0 |
+| u_midi_parser/state__0[0]                                         |     22 | FDRE        |           7.428 |           0.965 |            0 |         0 |           22 |     0 |
+| genblk1[1].nolabel_line273/u_amp_adsr/accumulator[21]_i_7_n_0     |     22 | LUT6        |           1.881 |           0.902 |            0 |         0 |           22 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/voice_note_off_reg[0][0]    |     22 | LUT6        |           4.620 |           0.449 |           21 |         0 |            1 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/accumulator[21]_i_6_n_0     |     22 | LUT6        |           1.881 |           0.902 |            0 |         0 |           22 |     0 |
+| genblk1[1].nolabel_line273/u_vco_mixer/vco1_x_r[0]                |     20 | LUT4        |           7.070 |           0.800 |           20 |         0 |            0 |     0 |
+| genblk1[0].nolabel_line273/u_vco_mixer/vco1_x_r[0]                |     20 | LUT4        |           7.070 |           0.800 |           20 |         0 |            0 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/state[0]_i_2_n_0            |     19 | LUT3        |           4.672 |           1.111 |            0 |         0 |           19 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/state[1]_i_5_n_0            |     18 | LUT6        |           5.722 |           0.964 |            0 |         0 |           18 |     0 |
+| genblk1[1].nolabel_line273/u_amp_adsr/state[1]_i_2__0_n_0         |     18 | LUT6        |           5.765 |           0.964 |            0 |         0 |           18 |     0 |
+| genblk1[0].nolabel_line273/vco_1/E[0]                             |     17 | FDRE        |           7.991 |           0.800 |           16 |         0 |            1 |     0 |
+| genblk1[1].nolabel_line273/u_amp_adsr/state_reg_n_0_[1]           |     17 | FDRE        |           5.449 |           0.741 |            0 |         0 |           17 |     0 |
+| genblk1[1].nolabel_line273/u_amp_adsr/accumulator[21]_i_12__0_n_0 |     17 | LUT6        |           0.903 |           0.449 |            0 |         0 |           17 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/state[2]_i_7_n_0            |     17 | LUT6        |           0.839 |           0.449 |            0 |         0 |           17 |     0 |
+| genblk1[1].nolabel_line273/u_amp_adsr/accumulator[21]_i_10_n_0    |     17 | LUT3        |           0.430 |           0.419 |            0 |         0 |           17 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/state[2]_i_9_n_0            |     17 | LUT3        |           0.460 |           0.419 |            0 |         0 |           17 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/accumulator[21]_i_12_n_0    |     17 | LUT6        |           0.386 |           0.902 |            0 |         0 |           17 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/accumulator[21]_i_9_n_0     |     17 | LUT3        |           0.452 |           0.449 |            0 |         0 |           17 |     0 |
+| genblk1[1].nolabel_line273/u_noise/counter[0]_i_1__0_n_0          |     16 | LUT2        |           5.286 |           0.776 |            0 |        16 |            0 |     0 |
+| genblk1[0].nolabel_line273/u_noise/counter[0]_i_1_n_0             |     16 | LUT2        |           5.286 |           0.776 |            0 |        16 |            0 |     0 |
+| u_midi_parser/state__0[1]                                         |     14 | FDRE        |           7.439 |           0.965 |            0 |         0 |           14 |     0 |
+| genblk1[0].nolabel_line273/u_amp_adsr/state_reg_n_0_[1]           |     12 | FDRE        |           5.457 |           0.741 |            0 |         0 |           12 |     0 |
++-------------------------------------------------------------------+--------+-------------+-----------------+-----------------+--------------+-----------+--------------+-------+
 
 

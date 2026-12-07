@@ -1,7 +1,7 @@
 module voice (
     // system
     input  logic              clk,
-    input  logic              rst_n,
+    input  logic              rst,
     input  logic              sample_tick,
 
     // note & pitch control
@@ -24,9 +24,14 @@ module voice (
     // oscillator & mixer base parameters
     input  logic [15:0]       pw1_base,
     input  logic [15:0]       pw2_base,
-    input  logic [1:0][15:0]  vco1_wt,
-    input  logic [1:0][15:0]  vco2_wt,
-    input  logic [15:0]       noise_wt,
+    input  logic [15:0]       vco1_x,
+    input  logic [15:0]       vco1_y,
+    input  logic [15:0]       vco2_x,
+    input  logic [15:0]       vco2_y,
+    input  logic [15:0]       vco1_gain,
+    input  logic [15:0]       vco2_gain,
+    input  logic [15:0]       noise_gain,
+    input  logic [15:0]       noise_count,
 
     // filter base parameters
     input  logic [15:0]       cutoff_base,
@@ -35,16 +40,16 @@ module voice (
     input  logic [1:0]        filter_mode,
 
     // filter ADSR parameters
-    input  logic [15:0]       attack_f,
-    input  logic [15:0]       decay_f,
-    input  logic [15:0]       sustain_f,
-    input  logic [15:0]       release_f,
+    input  logic [6:0]       attack_f,
+    input  logic [6:0]       decay_f,
+    input  logic [6:0]       sustain_f,
+    input  logic [6:0]       release_f,
 
     // amplitude ADSR parameters
-    input  logic [15:0]       attack_a,
-    input  logic [15:0]       decay_a,
-    input  logic [15:0]       sustain_a,
-    input  logic [15:0]       release_a,
+    input  logic [6:0]       attack_a,
+    input  logic [6:0]       decay_a,
+    input  logic [6:0]       sustain_a,
+    input  logic [6:0]       release_a,
 
     // amplitude & panning base parameters
     input  logic [15:0]       gain_base,
@@ -91,7 +96,7 @@ module voice (
         .rst         (rst),
         .sample_tick (sample_tick),
         .freq_inc    (freq_inc),
-        .pw          (32000), 
+        .pw          (pw1_base), 
         .osc_sin     (sine_1),
         .osc_pulse   (pulse_1),
         .osc_saw     (saw_1),
@@ -105,7 +110,7 @@ module voice (
         .rst         (rst),
         .sample_tick (sample_tick),
         .freq_inc    (freq_inc),
-        .pw          (32000),
+        .pw          (pw2_base),
         .osc_sin     (sine_2),
         .osc_pulse   (pulse_2),
         .osc_saw     (saw_2),
@@ -120,17 +125,7 @@ module voice (
         .clk       (clk),
         .rst       (rst),
         .osc_noise (noise),
-        .count     (filter_release)
-    );
-
-    
-    logic signed [23:0] noise;
-
-    noise u_noise (
-        .clk       (clk),
-        .rst       (rst),
-        .osc_noise (noise),
-        .count     (filter_release)
+        .count     (noise_count)
     );
 
     logic signed [23:0] vco_mix_out;
@@ -149,25 +144,28 @@ module voice (
         .vco2_pulse     (pulse_2),
         .vco2_triangle  (triangle_2),
         .noise          (noise),
-        .vco1_x         (amp_attack), 
-        .vco1_y         (amp_decay), 
-        .vco2_x         (amp_sustain), 
-        .vco2_y         (amp_release), 
-        .vco1_gain      ('1),
-        .vco2_gain      ('1),
-        .noise_gain     ('0),
+        .vco1_x         (vco1_x), 
+        .vco1_y         (vco1_y), 
+        .vco2_x         (vco2_x), 
+        .vco2_y         (vco2_y), 
+        .vco1_gain      (vco1_gain),
+        .vco2_gain      (vco2_gain),
+        .noise_gain     (noise_gain),
         .audio_vld      (vco_mix_vld),
         .audio_out      (vco_mix_out)
     );
 
+    logic [15:0] amp_env; 
+    logic amp_env_idle;
+
     adsr u_amp_adsr (
-        .clk            (sys_clk),
+        .clk            (clk),
         .rst            (rst),
 
-        .attack         (filter_attack[15:9]),
-        .decay          (filter_decay[15:9]),
-        .sustain        (filter_sustain[15:9]),
-        .release_i      (filter_release[15:9]),
+        .attack         (attack_a),
+        .decay          (decay_a),
+        .sustain        (sustain_a),
+        .release_i      (release_a),
 
         .note_on_pulse  (note_on_pulse),
         .note_off_pulse (note_off_pulse),
@@ -177,22 +175,22 @@ module voice (
         .synth_idle     (amp_env_idle)
     );
 
-    vcf vcf_1 (
-        .clk           (sys_clk),
-        .rst           (rst),
-        .audio_in_vld  (osc_vld),
-        .audio_in      (vcf_in),
-        .cutoff        (cutoff),
-        .resonance     (resonance),
-        .filter_mode   (filter_mode),
-        .audio_out_vld (vcf_out_vld),
-        .audio_out     (vcf_out)
-    );
+    // vcf vcf_1 (
+    //     .clk           (clk),
+    //     .rst           (rst),
+    //     .audio_in_vld  (osc_vld),
+    //     .audio_in      (vcf_in),
+    //     .cutoff        (cutoff),
+    //     .resonance     (resonance),
+    //     .filter_mode   (filter_mode),
+    //     .audio_out_vld (vcf_out_vld),
+    //     .audio_out     (vcf_out)
+    // );
 
     logic signed [23:0] vca_out;
     logic vca_out_vld;
     vca vca_1 (
-        .clk           (sys_clk),
+        .clk           (clk),
         .rst           (rst),
         .audio_in_vld  (vco_mix_vld),
         .audio_in      (vco_mix_out),
@@ -200,5 +198,10 @@ module voice (
         .audio_out_vld (vca_out_vld),
         .audio_out     (vca_out)
     );
+
+    assign l_aud = vca_out; 
+    assign r_aud = vca_out; 
+    assign vld = vca_out_vld; 
+    assign synth_idle = amp_env_idle;
 
 endmodule

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Sat Dec  5 12:27:08 2026
+| Date         : Mon Dec  7 18:24:48 2026
 | Host         : Jerry running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file obj/post_place_control_sets.rpt
 | Design       : top_level
@@ -23,11 +23,11 @@ Table of Contents
 +----------------------------------------------------------+-------+
 |                          Status                          | Count |
 +----------------------------------------------------------+-------+
-| Total control sets                                       |    24 |
-|    Minimum number of control sets                        |    24 |
+| Total control sets                                       |    33 |
+|    Minimum number of control sets                        |    33 |
 |    Addition due to synthesis replication                 |     0 |
 |    Addition due to physical synthesis replication        |     0 |
-| Unused register locations in slices containing registers |    35 |
+| Unused register locations in slices containing registers |    49 |
 +----------------------------------------------------------+-------+
 * Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
 ** Run report_qor_suggestions for automated merging and remapping suggestions
@@ -39,15 +39,15 @@ Table of Contents
 +--------------------+-------+
 |       Fanout       | Count |
 +--------------------+-------+
-| Total control sets |    24 |
-| >= 0 to < 4        |     2 |
-| >= 4 to < 6        |     1 |
-| >= 6 to < 8        |     6 |
-| >= 8 to < 10       |     8 |
+| Total control sets |    33 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |     0 |
+| >= 6 to < 8        |    11 |
+| >= 8 to < 10       |     5 |
 | >= 10 to < 12      |     0 |
 | >= 12 to < 14      |     0 |
 | >= 14 to < 16      |     0 |
-| >= 16              |     7 |
+| >= 16              |    16 |
 +--------------------+-------+
 * Control sets can be remapped at either synth_design or opt_design
 
@@ -58,45 +58,54 @@ Table of Contents
 +--------------+-----------------------+------------------------+-----------------+--------------+
 | Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
 +--------------+-----------------------+------------------------+-----------------+--------------+
-| No           | No                    | No                     |              32 |           15 |
-| No           | No                    | Yes                    |              11 |            4 |
-| No           | Yes                   | No                     |              54 |           21 |
-| Yes          | No                    | No                     |               0 |            0 |
-| Yes          | No                    | Yes                    |               1 |            1 |
-| Yes          | Yes                   | No                     |             219 |           73 |
+| No           | No                    | No                     |             113 |           45 |
+| No           | No                    | Yes                    |              10 |            3 |
+| No           | Yes                   | No                     |              76 |           21 |
+| Yes          | No                    | No                     |              76 |           27 |
+| Yes          | No                    | Yes                    |              25 |            8 |
+| Yes          | Yes                   | No                     |             539 |          155 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
 
 
 4. Detailed Control Set Information
 -----------------------------------
 
-+------------------------+---------------------------------------+------------------------------------+------------------+----------------+--------------+
-|      Clock Signal      |             Enable Signal             |          Set/Reset Signal          | Slice Load Count | Bel Load Count | Bels / Slice |
-+------------------------+---------------------------------------+------------------------------------+------------------+----------------+--------------+
-|  clk_wiz/inst/clk_out1 | i2s_tx/i2s_sdout_i_1_n_0              | u_param_mgr/rst                    |                1 |              1 |         1.00 |
-|  clk_wiz/inst/clk_out1 | vco_1/E[0]                            | u_param_mgr/rst                    |                2 |              2 |         1.00 |
-|  clk_wiz/inst/clk_out1 | uart_receiver/sys_ex_mode_reg_0[0]    | u_param_mgr/rst                    |                1 |              4 |         4.00 |
-|  clk_wiz/inst/clk_out1 | u_amp_adsr/state_reg[2]_0             | u_amp_adsr/accumulator[5]_i_1_n_0  |                2 |              6 |         3.00 |
-|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I23                 | u_param_mgr/rst                    |                4 |              7 |         1.75 |
-|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I25                 | u_param_mgr/rst                    |                2 |              7 |         3.50 |
-|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I24                 | u_param_mgr/rst                    |                3 |              7 |         2.33 |
-|  clk_wiz/inst/clk_out1 | u_midi_parser/E[0]                    | u_param_mgr/rst                    |                1 |              7 |         7.00 |
-|  clk_wiz/inst/clk_out1 | u_midi_parser/midi_status_reg[6]_0[0] | u_param_mgr/rst                    |                2 |              7 |         3.50 |
-|  clk_wiz/inst/clk_out1 | uart_receiver/o_data_reg[7]_0[0]      | u_param_mgr/rst                    |                2 |              8 |         4.00 |
-|  clk_wiz/inst/clk_out1 | uart_receiver/o_data[7]_i_1_n_0       | u_param_mgr/rst                    |                3 |              8 |         2.67 |
-|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I26                 | u_param_mgr/rst                    |                5 |              8 |         1.60 |
-|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I22                 | u_param_mgr/rst                    |                2 |              8 |         4.00 |
-|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I19                 | u_param_mgr/rst                    |                2 |              8 |         4.00 |
-|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I20                 | u_param_mgr/rst                    |                2 |              8 |         4.00 |
-|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/I21                 | u_param_mgr/rst                    |                2 |              8 |         4.00 |
-|  clk_wiz/inst/clk_out1 | u_midi_parser/midi_data2[7]_i_1_n_0   | u_param_mgr/rst                    |                1 |              8 |         8.00 |
-|  clk_wiz/inst/clk_out1 |                                       | u_noise/counter[0]_i_1_n_0         |                4 |             16 |         4.00 |
-|  clk_wiz/inst/clk_out1 | u_amp_adsr/state_reg[2]_0             | u_amp_adsr/accumulator[21]_i_1_n_0 |                8 |             16 |         2.00 |
-|  clk_wiz/inst/clk_out1 | u_amp_adsr/E[0]                       | u_param_mgr/rst                    |               13 |             28 |         2.15 |
-|  clk_wiz/inst/clk_out1 |                                       |                                    |               15 |             32 |         2.13 |
-|  clk_wiz/inst/clk_out1 | u_noise/state0_carry__0_n_0           | u_param_mgr/rst                    |                8 |             32 |         4.00 |
-|  clk_wiz/inst/clk_out1 | i2s_tx/clk_count_reg[8]_1             | u_param_mgr/rst                    |                8 |             32 |         4.00 |
-|  clk_wiz/inst/clk_out1 |                                       | u_param_mgr/rst                    |               21 |             49 |         2.33 |
-+------------------------+---------------------------------------+------------------------------------+------------------+----------------+--------------+
++------------------------+----------------------------------------------------------------+----------------------------------------------------------+------------------+----------------+--------------+
+|      Clock Signal      |                          Enable Signal                         |                     Set/Reset Signal                     | Slice Load Count | Bel Load Count | Bels / Slice |
++------------------------+----------------------------------------------------------------+----------------------------------------------------------+------------------+----------------+--------------+
+|  clk_wiz/inst/clk_out1 | i2s_tx/i2s_sdout_i_1_n_0                                       | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                1 |              1 |         1.00 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/param_write_reg_6[0]                         | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                1 |              7 |         7.00 |
+|  clk_wiz/inst/clk_out1 | nolabel_line142/voice_note_on[0]                               | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                2 |              7 |         3.50 |
+|  clk_wiz/inst/clk_out1 | nolabel_line142/voice_note_on[1]                               | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                2 |              7 |         3.50 |
+|  clk_wiz/inst/clk_out1 | u_midi_parser/midi_status_reg[4]_0[0]                          | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                3 |              7 |         2.33 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/param_write_reg_7[0]                         | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                3 |              7 |         2.33 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/param_write_reg_2[0]                         | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                2 |              7 |         3.50 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/param_write_reg_5[0]                         | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                2 |              7 |         3.50 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/param_write_reg_1[0]                         | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                2 |              7 |         3.50 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/param_write_reg_3[0]                         | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                1 |              7 |         7.00 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/param_write_reg_0[0]                         | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                1 |              7 |         7.00 |
+|  clk_wiz/inst/clk_out1 | u_midi_cc_decoder/param_write_reg_4[0]                         | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                1 |              7 |         7.00 |
+|  clk_wiz/inst/clk_out1 | uart_receiver/E[0]                                             | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                2 |              8 |         4.00 |
+|  clk_wiz/inst/clk_out1 | uart_receiver/FSM_sequential_state_reg[1]_0[0]                 | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                2 |              8 |         4.00 |
+|  clk_wiz/inst/clk_out1 | uart_receiver/FSM_sequential_state_reg[0]_0[0]                 | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                1 |              8 |         8.00 |
+|  clk_wiz/inst/clk_out1 | genblk1[0].nolabel_line273/vco_1/E[0]                          | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                4 |              8 |         2.00 |
+|  clk_wiz/inst/clk_out1 | uart_receiver/o_data[7]_i_1_n_0                                | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                2 |              8 |         4.00 |
+|  clk_wiz/inst/clk_out1 |                                                                | genblk1[1].nolabel_line273/u_noise/counter[0]_i_1__0_n_0 |                4 |             16 |         4.00 |
+|  clk_wiz/inst/clk_out1 |                                                                | genblk1[0].nolabel_line273/u_noise/counter[0]_i_1_n_0    |                4 |             16 |         4.00 |
+|  clk_wiz/inst/clk_out1 | genblk1[0].nolabel_line273/u_amp_adsr/voice_note_off_reg[0][0] | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                8 |             21 |         2.62 |
+|  clk_wiz/inst/clk_out1 | genblk1[1].nolabel_line273/u_amp_adsr/voice_note_on_reg[1][0]  | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                6 |             21 |         3.50 |
+|  clk_wiz/inst/clk_out1 | attack_a[6]_i_1_n_0                                            | genblk1[0].nolabel_line273/vco_1/SS[0]                   |               17 |             28 |         1.65 |
+|  clk_wiz/inst/clk_out1 | genblk1[0].nolabel_line273/u_noise/state_reg[31]_i_1_n_0       | genblk1[0].nolabel_line273/vco_1/SS[0]                   |               10 |             32 |         3.20 |
+|  clk_wiz/inst/clk_out1 | genblk1[1].nolabel_line273/u_noise/state_reg[31]_i_1__0_n_0    | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                9 |             32 |         3.56 |
+|  clk_wiz/inst/clk_out1 | u_midi_parser/midi_valid_reg_0                                 | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                8 |             32 |         4.00 |
+|  clk_wiz/inst/clk_out1 | genblk1[0].nolabel_line273/u_amp_adsr/E[0]                     |                                                          |               11 |             38 |         3.45 |
+|  clk_wiz/inst/clk_out1 | genblk1[1].nolabel_line273/u_amp_adsr/E[0]                     |                                                          |               16 |             38 |         2.38 |
+|  clk_wiz/inst/clk_out1 | genblk1[0].nolabel_line273/u_amp_adsr/state_reg[2]_1[0]        | genblk1[0].nolabel_line273/vco_1/SS[0]                   |                9 |             39 |         4.33 |
+|  clk_wiz/inst/clk_out1 | genblk1[0].nolabel_line273/u_amp_adsr/state_reg[2]_0[0]        | genblk1[0].nolabel_line273/vco_1/SS[0]                   |               10 |             39 |         3.90 |
+|  clk_wiz/inst/clk_out1 | genblk1[1].nolabel_line273/u_vco_mixer/pad_channel_reg[2]      | genblk1[0].nolabel_line273/vco_1/SS[0]                   |               15 |             50 |         3.33 |
+|  clk_wiz/inst/clk_out1 |                                                                | genblk1[0].nolabel_line273/vco_1/SS[0]                   |               16 |             54 |         3.38 |
+|  clk_wiz/inst/clk_out1 |                                                                |                                                          |               45 |            113 |         2.51 |
+|  clk_wiz/inst/clk_out1 | i2s_tx/sample_tick                                             | genblk1[0].nolabel_line273/vco_1/SS[0]                   |               39 |            152 |         3.90 |
++------------------------+----------------------------------------------------------------+----------------------------------------------------------+------------------+----------------+--------------+
 
 
