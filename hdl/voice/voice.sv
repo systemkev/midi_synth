@@ -14,12 +14,10 @@ module voice (
     input  logic signed [15:0] detune,      
 
     // LFOs & modulation matrix
-    input  logic [15:0]       lfo1_rate,
-    input  logic [2:0]        wave1_sel,
-    input  logic [15:0][15:0] lfo1_depth,
-    input  logic [15:0]       lfo2_rate,
-    input  logic [2:0]        wave2_sel,
-    input  logic [15:0][15:0] lfo2_depth,
+    input  logic signed [15:0] lfo1_wave,
+    input  logic [15:0]        lfo1_cutoff_depth,
+    input  logic signed [15:0] lfo2_wave,
+    input  logic [15:0]        lfo2_amp_depth,
 
     // oscillator & mixer base parameters
     input  logic [15:0]       pw1_base,
@@ -175,26 +173,50 @@ module voice (
         .synth_idle     (amp_env_idle)
     );
 
-    // vcf vcf_1 (
-    //     .clk           (clk),
-    //     .rst           (rst),
-    //     .audio_in_vld  (osc_vld),
-    //     .audio_in      (vcf_in),
-    //     .cutoff        (cutoff),
-    //     .resonance     (resonance),
-    //     .filter_mode   (filter_mode),
-    //     .audio_out_vld (vcf_out_vld),
-    //     .audio_out     (vcf_out)
-    // );
+    logic [15:0] cutoff_mod;
+    logic [15:0] vca_gain;
+
+    voice_mod_controls u_mod_controls (
+        .clk            (clk),
+        .rst            (rst),
+        .sample_tick    (sample_tick),
+
+        .cutoff_base    (cutoff_base),
+        .cutoff_lfo     (lfo1_wave),
+        .cutoff_depth   (lfo1_cutoff_depth),
+
+        .amp_env        (amp_env),
+        .volume         (gain_base),
+        .amp_lfo        (lfo2_wave),
+        .amp_depth      (lfo2_amp_depth),
+
+        .cutoff_out     (cutoff_mod),
+        .gain_out       (vca_gain)
+    );
+
+    logic vcf_out_vld;
+    logic signed [23:0] vcf_out;
+
+    vcf vcf_1 (
+        .clk           (clk),
+        .rst           (rst),
+        .audio_in_vld  (vco_mix_vld),
+        .audio_in      (vco_mix_out),
+        .cutoff        (cutoff_mod),
+        .resonance     (reso_base),
+        .filter_mode   (filter_mode),
+        .audio_out_vld (vcf_out_vld),
+        .audio_out     (vcf_out)
+    );
 
     logic signed [23:0] vca_out;
     logic vca_out_vld;
     vca vca_1 (
         .clk           (clk),
         .rst           (rst),
-        .audio_in_vld  (vco_mix_vld),
-        .audio_in      (vco_mix_out),
-        .gain          (amp_env),
+        .audio_in_vld  (vcf_out_vld),
+        .audio_in      (vcf_out),
+        .gain          (vca_gain),
         .audio_out_vld (vca_out_vld),
         .audio_out     (vca_out)
     );

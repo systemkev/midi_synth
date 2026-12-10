@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date             : Mon Dec  7 18:25:18 2026
+| Date             : Thu Dec 10 14:54:58 2026
 | Host             : Jerry running 64-bit major release  (build 9200)
 | Command          : report_power -file obj/post_route_power.rpt
 | Design           : top_level
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.256        |
+| Total On-Chip Power (W)  | 0.420        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.184        |
+| Dynamic (W)              | 0.347        |
 | Device Static (W)        | 0.073        |
 | Effective TJA (C/W)      | 4.9          |
-| Max Ambient (C)          | 83.7         |
-| Junction Temperature (C) | 26.3         |
+| Max Ambient (C)          | 82.9         |
+| Junction Temperature (C) | 27.1         |
 | Confidence Level         | Medium       |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -49,24 +49,25 @@ Table of Contents
 1.1 On-Chip Components
 ----------------------
 
-+----------------+-----------+----------+-----------+-----------------+
-| On-Chip        | Power (W) | Used     | Available | Utilization (%) |
-+----------------+-----------+----------+-----------+-----------------+
-| Clocks         |     0.005 |        5 |       --- |             --- |
-| Slice Logic    |     0.008 |     2901 |       --- |             --- |
-|   LUT as Logic |     0.007 |     1366 |     32600 |            4.19 |
-|   CARRY4       |    <0.001 |      230 |      8150 |            2.82 |
-|   Register     |    <0.001 |      839 |     65200 |            1.29 |
-|   F7/F8 Muxes  |    <0.001 |        3 |     32600 |           <0.01 |
-|   Others       |     0.000 |       49 |       --- |             --- |
-| Signals        |     0.010 |     3332 |       --- |             --- |
-| Block RAM      |     0.003 |      8.5 |        75 |           11.33 |
-| MMCM           |     0.132 |        1 |         5 |           20.00 |
-| DSPs           |     0.021 |       40 |       120 |           33.33 |
-| I/O            |     0.004 |        8 |       210 |            3.81 |
-| Static Power   |     0.073 |          |           |                 |
-| Total          |     0.256 |          |           |                 |
-+----------------+-----------+----------+-----------+-----------------+
++-------------------------+-----------+----------+-----------+-----------------+
+| On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
++-------------------------+-----------+----------+-----------+-----------------+
+| Clocks                  |     0.027 |        5 |       --- |             --- |
+| Slice Logic             |     0.054 |    20574 |       --- |             --- |
+|   LUT as Logic          |     0.042 |     7859 |     32600 |           24.11 |
+|   CARRY4                |     0.008 |     1222 |      8150 |           14.99 |
+|   Register              |     0.004 |     8003 |     65200 |           12.27 |
+|   LUT as Shift Register |    <0.001 |        4 |      9600 |            0.04 |
+|   F7/F8 Muxes           |    <0.001 |     1469 |     32600 |            4.51 |
+|   Others                |     0.000 |     1356 |       --- |             --- |
+| Signals                 |     0.062 |    15302 |       --- |             --- |
+| Block RAM               |     0.003 |      8.5 |        75 |           11.33 |
+| MMCM                    |     0.132 |        1 |         5 |           20.00 |
+| DSPs                    |     0.064 |      100 |       120 |           83.33 |
+| I/O                     |     0.004 |        8 |       210 |            3.81 |
+| Static Power            |     0.073 |          |           |                 |
+| Total                   |     0.420 |          |           |                 |
++-------------------------+-----------+----------+-----------+-----------------+
 
 
 1.2 Power Supply Summary
@@ -75,7 +76,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.058 |       0.048 |      0.010 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.221 |       0.211 |      0.010 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.086 |       0.073 |      0.013 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.002 |       0.001 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -144,15 +145,18 @@ Table of Contents
 +------------------------------+-----------+
 | Name                         | Power (W) |
 +------------------------------+-----------+
-| top_level                    |     0.184 |
+| top_level                    |     0.347 |
 |   clk_wiz                    |     0.132 |
 |     inst                     |     0.132 |
-|   genblk1[0].nolabel_line273 |     0.023 |
-|     u_vco_mixer              |     0.017 |
+|   genblk1[0].nolabel_line343 |     0.103 |
+|     u_vco_mixer              |     0.016 |
 |     vca_1                    |     0.001 |
-|   genblk1[1].nolabel_line273 |     0.022 |
-|     u_noise                  |     0.001 |
+|     vcf_1                    |     0.081 |
+|       your_divider_inst      |     0.040 |
+|   genblk1[1].nolabel_line343 |     0.105 |
 |     u_vco_mixer              |     0.017 |
+|     vcf_1                    |     0.083 |
+|       your_divider_inst      |     0.041 |
 +------------------------------+-----------+
 
 

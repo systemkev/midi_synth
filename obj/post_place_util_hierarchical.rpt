@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Mon Dec  7 18:24:47 2026
+| Date         : Thu Dec 10 14:45:05 2026
 | Host         : Jerry running 64-bit major release  (build 9200)
 | Command      : report_utilization -file obj/post_place_util_hierarchical.rpt -hierarchical -hierarchical_depth 4 -hierarchical_min_primitive_count 0
 | Design       : top_level
@@ -19,36 +19,48 @@ Table of Contents
 1. Utilization by Hierarchy
 ---------------------------
 
-+----------------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
-|             Instance             |       Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
-+----------------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
-| top_level                        |             (top) |       1366 |       1366 |       0 |    0 | 839 |      6 |      5 |         40 |
-|   (top_level)                    |             (top) |          1 |          1 |       0 |    0 |  81 |      0 |      2 |          0 |
-|   clk_wiz                        |         clk_wiz_0 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
-|     inst                         | clk_wiz_0_clk_wiz |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
-|   genblk1[0].nolabel_line273     |             voice |        657 |        657 |       0 |    0 | 240 |      3 |      2 |         20 |
-|     (genblk1[0].nolabel_line273) |             voice |          1 |          1 |       0 |    0 |   7 |      0 |      1 |          0 |
-|     u_amp_adsr                   |            adsr_2 |        214 |        214 |       0 |    0 |  64 |      0 |      1 |          0 |
-|     u_noise                      |           noise_3 |         37 |         37 |       0 |    0 |  48 |      0 |      0 |          0 |
-|     u_vco_mixer                  |       vco_mixer_4 |        211 |        211 |       0 |    0 |   3 |      0 |      0 |         19 |
-|     vca_1                        |             vca_5 |         25 |         25 |       0 |    0 |   0 |      0 |      0 |          1 |
-|     vco_1                        |             vco_6 |         86 |         86 |       0 |    0 |  60 |      3 |      0 |          0 |
-|     vco_2                        |             vco_7 |         85 |         85 |       0 |    0 |  58 |      0 |      0 |          0 |
-|   genblk1[1].nolabel_line273     |           voice_0 |        582 |        582 |       0 |    0 | 238 |      3 |      1 |         20 |
-|     (genblk1[1].nolabel_line273) |           voice_0 |          1 |          1 |       0 |    0 |   7 |      0 |      1 |          0 |
-|     u_amp_adsr                   |              adsr |        188 |        188 |       0 |    0 |  64 |      0 |      0 |          0 |
-|     u_noise                      |             noise |         37 |         37 |       0 |    0 |  48 |      0 |      0 |          0 |
-|     u_vco_mixer                  |         vco_mixer |        184 |        184 |       0 |    0 |   3 |      0 |      0 |         19 |
-|     vca_1                        |               vca |          4 |          4 |       0 |    0 |   0 |      0 |      0 |          1 |
-|     vco_1                        |               vco |         85 |         85 |       0 |    0 |  58 |      3 |      0 |          0 |
-|     vco_2                        |             vco_1 |         85 |         85 |       0 |    0 |  58 |      0 |      0 |          0 |
-|   i2s_tx                         |   i2s_transmitter |         19 |         19 |       0 |    0 |  35 |      0 |      0 |          0 |
-|   nolabel_line142                |   voice_allocator |         48 |         48 |       0 |    0 | 114 |      0 |      0 |          0 |
-|   u_midi_cc_decoder              |   midi_cc_decoder |          4 |          4 |       0 |    0 |  11 |      0 |      0 |          0 |
-|   u_midi_parser                  |       midi_parser |         33 |         33 |       0 |    0 |  28 |      0 |      0 |          0 |
-|   u_param_mgr                    | parameter_manager |          0 |          0 |       0 |    0 |  56 |      0 |      0 |          0 |
-|   uart_receiver                  |           uart_rx |         36 |         36 |       0 |    0 |  36 |      0 |      0 |          0 |
-+----------------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------------+
++----------------------------------+----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|             Instance             |              Module              | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------------+----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| top_level                        |                            (top) |       7863 |       7859 |       0 |    4 | 8003 |      6 |      5 |        100 |
+|   (top_level)                    |                            (top) |          1 |          1 |       0 |    0 |  119 |      0 |      0 |          2 |
+|   clk_wiz                        |                        clk_wiz_0 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     inst                         |                clk_wiz_0_clk_wiz |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   genblk1[0].nolabel_line343     |                 voice__xdcDup__1 |       3867 |       3865 |       0 |    2 | 3761 |      3 |      3 |         49 |
+|     (genblk1[0].nolabel_line343) |                 voice__xdcDup__1 |          2 |          2 |       0 |    0 |    7 |      0 |      1 |          0 |
+|     u_amp_adsr                   |                           adsr_3 |        212 |        212 |       0 |    0 |   64 |      0 |      2 |          0 |
+|     u_mod_controls               |             voice_mod_controls_4 |         90 |         90 |       0 |    0 |  100 |      0 |      0 |          4 |
+|     u_noise                      |                          noise_5 |         37 |         37 |       0 |    0 |   48 |      0 |      0 |          0 |
+|     u_vco_mixer                  |                      vco_mixer_6 |        229 |        229 |       0 |    0 |   28 |      0 |      0 |         19 |
+|     vca_1                        |                            vca_7 |         24 |         24 |       0 |    0 |    0 |      0 |      0 |          1 |
+|     vcf_1                        |                   vcf__xdcDup__1 |       3102 |       3100 |       0 |    2 | 3398 |      0 |      0 |         25 |
+|       (vcf_1)                    |                   vcf__xdcDup__1 |       1709 |       1709 |       0 |    0 |  499 |      0 |      0 |         25 |
+|       your_divider_inst          |                      div_gen_0_1 |       1393 |       1391 |       0 |    2 | 2899 |      0 |      0 |          0 |
+|         U0                       |      div_gen_0_1_div_gen_v5_1_26 |       1393 |       1391 |       0 |    2 | 2899 |      0 |      0 |          0 |
+|     vco_1                        |                            vco_8 |         89 |         89 |       0 |    0 |   58 |      3 |      0 |          0 |
+|     vco_2                        |                            vco_9 |         88 |         88 |       0 |    0 |   58 |      0 |      0 |          0 |
+|   genblk1[1].nolabel_line343     |                            voice |       3818 |       3816 |       0 |    2 | 3762 |      3 |      2 |         49 |
+|     (genblk1[1].nolabel_line343) |                            voice |          2 |          2 |       0 |    0 |    7 |      0 |      1 |          0 |
+|     u_amp_adsr                   |                             adsr |        207 |        207 |       0 |    0 |   64 |      0 |      1 |          0 |
+|     u_mod_controls               |               voice_mod_controls |         95 |         95 |       0 |    0 |  100 |      0 |      0 |          4 |
+|     u_noise                      |                            noise |         37 |         37 |       0 |    0 |   48 |      0 |      0 |          0 |
+|     u_vco_mixer                  |                        vco_mixer |        202 |        202 |       0 |    0 |   28 |      0 |      0 |         19 |
+|     vca_1                        |                              vca |          1 |          1 |       0 |    0 |    0 |      0 |      0 |          1 |
+|     vcf_1                        |                              vcf |       3106 |       3104 |       0 |    2 | 3398 |      0 |      0 |         25 |
+|       (vcf_1)                    |                              vcf |       1711 |       1711 |       0 |    0 |  499 |      0 |      0 |         25 |
+|       your_divider_inst          |                 div_gen_0_1_HD14 |       1395 |       1393 |       0 |    2 | 2899 |      0 |      0 |          0 |
+|         U0                       | div_gen_0_1_div_gen_v5_1_26_HD15 |       1395 |       1393 |       0 |    2 | 2899 |      0 |      0 |          0 |
+|     vco_1                        |                            vco_1 |         90 |         90 |       0 |    0 |   59 |      3 |      0 |          0 |
+|     vco_2                        |                            vco_2 |         91 |         91 |       0 |    0 |   58 |      0 |      0 |          0 |
+|   i2s_tx                         |                  i2s_transmitter |         18 |         18 |       0 |    0 |   35 |      0 |      0 |          0 |
+|   nolabel_line142                |                  voice_allocator |         43 |         43 |       0 |    0 |  114 |      0 |      0 |          0 |
+|   u_lfo1                         |                              vco |         27 |         27 |       0 |    0 |   32 |      0 |      0 |          0 |
+|   u_lfo2                         |                            vco_0 |         28 |         28 |       0 |    0 |   49 |      0 |      0 |          0 |
+|   u_midi_cc_decoder              |                  midi_cc_decoder |          4 |          4 |       0 |    0 |   11 |      0 |      0 |          0 |
+|   u_midi_parser                  |                      midi_parser |         33 |         33 |       0 |    0 |   28 |      0 |      0 |          0 |
+|   u_param_mgr                    |                parameter_manager |          0 |          0 |       0 |    0 |   56 |      0 |      0 |          0 |
+|   uart_receiver                  |                          uart_rx |         36 |         36 |       0 |    0 |   36 |      0 |      0 |          0 |
++----------------------------------+----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
 * Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
 
 

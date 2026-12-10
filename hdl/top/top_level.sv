@@ -208,8 +208,16 @@ module top_level (
     logic [15:0] pw1_base, pw2_base;
     logic [15:0] vco1_x, vco1_y, vco2_x, vco2_y, vco1_gain, vco2_gain, noise_gain, noise_count;
     logic [15:0] cutoff_base, reso_base, env_depth;
+    logic [15:0] pw1, pw2;
     logic [1:0]  filter_mode;
     logic [6:0]  attack_a, decay_a, sustain_a, release_a;
+    logic [6:0]  lfo1_rate, lfo2_rate;
+    logic [15:0] lfo1_cutoff_depth, lfo2_amp_depth;
+    logic [15:0] gain_base;
+
+    logic [31:0] lfo1_freq_inc, lfo2_freq_inc;
+    logic signed [23:0] lfo1_tri, lfo2_tri;
+    logic signed [15:0] lfo1_wave, lfo2_wave;
 
     always_ff @(posedge sys_clk) begin
         if (rst) begin
@@ -229,6 +237,13 @@ module top_level (
             reso_base   <= '0;
             env_depth   <= '0;
             filter_mode <= '0;
+            pw1         <= '0;
+            pw2         <= '0;
+            lfo1_rate         <= '0;
+            lfo1_cutoff_depth <= '0;
+            lfo2_rate         <= '0;
+            lfo2_amp_depth    <= '0;
+            gain_base         <= 16'hFFFF;
         end else begin
             case (pad_channel)
                 4'h0 : begin 
@@ -236,10 +251,10 @@ module top_level (
                     vco1_y      <= {k2_knob_val, 9'b0};
                     vco2_x      <= {k3_knob_val, 9'b0};
                     vco2_y      <= {k4_knob_val, 9'b0};
-                    vco1_gain   <= {k5_knob_val, 9'b0};
-                    vco2_gain   <= {k6_knob_val, 9'b0};
-                    noise_gain  <= {k7_knob_val, 9'b0};
-                    noise_count <= {k8_knob_val, 9'b0};
+                    pw1         <= {k5_knob_val, 9'b0};
+                    pw2         <= {k6_knob_val, 9'b0};
+                    vco1_gain   <= {k7_knob_val, 9'b0};
+                    vco2_gain   <= {k8_knob_val, 9'b0};
                 end 
 
                 4'h1 : begin 
@@ -256,17 +271,72 @@ module top_level (
                 4'h2 : begin 
                     cutoff_base <= {k1_knob_val, 9'b0};
                     reso_base   <= {k2_knob_val, 9'b0};
-                    env_depth   <= {k3_knob_val, 9'b0};
-                    filter_mode <= k4_knob_val[15:14];
+                    filter_mode <= k3_knob_val[6:5];
+                    // env_depth   <= {k4_knob_val, 9'b0};
+                    noise_gain  <= {k5_knob_val, 9'b0};
+                    noise_count <= {k6_knob_val, 9'b0};
                     // attack_f    <= k5_knob_val;
                     // decay_f     <= k6_knob_val;
                     // sustain_f   <= k7_knob_val;
                     // release_f   <= k8_knob_val;
                 end 
+
+                4'h3 : begin
+                    // K1: LFO 1 rate
+                    // K2: LFO 1 -> cutoff depth
+                    // K3: LFO 2 rate
+                    // K4: LFO 2 -> tremolo depth
+                    // K5: master VCA volume
+                    lfo1_rate         <= k1_knob_val[6:0];
+                    lfo1_cutoff_depth <= {k2_knob_val[6:0], 9'b0};
+
+                    lfo2_rate         <= k3_knob_val[6:0];
+                    lfo2_amp_depth    <= {k4_knob_val[6:0], 9'b0};
+
+                    gain_base         <= {k5_knob_val[6:0], 9'b0};
+                end
             endcase 
         end
     end
 
+     // knob range 0..127 becomes roughly 0..10 Hz
+    assign lfo1_freq_inc = lfo1_rate * 32'd3523;
+    assign lfo2_freq_inc = lfo2_rate * 32'd3523;
+
+    // use the high 16 bits of each VCO triangle output as the LFO signal
+    assign lfo1_wave = $signed(lfo1_tri[23:8]);
+    assign lfo2_wave = $signed(lfo2_tri[23:8]);
+
+    // these are global LFOs, shared by all four voices
+    vco u_lfo1 (
+        .clk         (sys_clk),
+        .rst         (rst),
+        .sample_tick (sample_tick),
+        .freq_inc    (lfo1_freq_inc),
+        .pw          (16'h8000),
+
+        .osc_sin     (),
+        .osc_pulse   (),
+        .osc_saw     (),
+        .osc_tri     (lfo1_tri),
+        .osc_vld     (),
+        .sync        ()
+    );
+
+    vco u_lfo2 (
+        .clk         (sys_clk),
+        .rst         (rst),
+        .sample_tick (sample_tick),
+        .freq_inc    (lfo2_freq_inc),
+        .pw          (16'h8000),
+
+        .osc_sin     (),
+        .osc_pulse   (),
+        .osc_saw     (),
+        .osc_tri     (lfo2_tri),
+        .osc_vld     (),
+        .sync        ()
+    );
 
     generate 
         for (genvar i = 0; i < NUM_VOICES; i++) begin 
@@ -286,16 +356,14 @@ module top_level (
                 .detune         (),
 
                 // LFOs & modulation matrix
-                .lfo1_rate      (),
-                .wave1_sel      (),
-                .lfo1_depth     (),
-                .lfo2_rate      (),
-                .wave2_sel      (),
-                .lfo2_depth     (),
+                .lfo1_wave         (lfo1_wave),
+                .lfo1_cutoff_depth (lfo1_cutoff_depth),
+                .lfo2_wave         (lfo2_wave),
+                .lfo2_amp_depth    (lfo2_amp_depth),
 
                 // oscillator & mixer base parameters
-                .pw1_base       (16'h8000),
-                .pw2_base       (16'h8000),
+                .pw1_base       (pw1),
+                .pw2_base       (pw2),
                 .vco1_x         (vco1_x),
                 .vco1_y         (vco1_y),
                 .vco2_x         (vco2_x),
@@ -306,10 +374,10 @@ module top_level (
                 .noise_count    (noise_count),
 
                 // filter base parameters
-                .cutoff_base    (),
-                .reso_base      (),
+                .cutoff_base    (cutoff_base),
+                .reso_base      (reso_base),
                 .env_depth      (),
-                .filter_mode    (),
+                .filter_mode    (filter_mode),
 
                 // filter ADSR parameters
                 .attack_f       (),
@@ -324,7 +392,7 @@ module top_level (
                 .release_a      (release_a),
 
                 // amplitude & panning base parameters
-                .gain_base      (),
+                .gain_base      (gain_base),
                 .base_pan       (),
 
                 // outputs
@@ -411,8 +479,8 @@ module top_level (
     // );
 
     logic signed [23:0] audio_final;
-
-    assign audio_final = ($signed({audio_out[0][23], audio_out[0]}) + $signed({audio_out[1][23], audio_out[1]})) >>> 1;
+    
+    assign audio_final = (27'($signed({audio_out[0][23], audio_out[0]})) + $signed({audio_out[1][23], audio_out[1]})) >>> 1;
 
     // I2S transmitter
     i2s_transmitter i2s_tx (
