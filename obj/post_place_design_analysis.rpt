@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Thu Nov 26 10:13:16 2026
+| Date         : Thu Dec 10 14:45:19 2026
 | Host         : Jerry running 64-bit major release  (build 9200)
 | Command      : report_design_analysis -congestion -timing -complexity -file obj/post_place_design_analysis.rpt
 | Design       : top_level
@@ -24,17 +24,17 @@ Table of Contents
 |      Characteristics      |                                           Path #1                                          |
 +---------------------------+--------------------------------------------------------------------------------------------+
 | Requirement               | 10.173                                                                                     |
-| Path Delay                | 9.784                                                                                      |
-| Logic Delay               | 7.988(82%)                                                                                 |
-| Net Delay                 | 1.796(18%)                                                                                 |
+| Path Delay                | 10.113                                                                                     |
+| Logic Delay               | 7.916(79%)                                                                                 |
+| Net Delay                 | 2.197(21%)                                                                                 |
 | Clock Skew                | -0.040                                                                                     |
-| Slack                     | 0.302                                                                                      |
+| Slack                     | 0.020                                                                                      |
 | Clock Uncertainty         | 0.109                                                                                      |
 | Clock Relationship        | Safely Timed                                                                               |
 | Clock Delay Group         | Same Clock                                                                                 |
 | Logic Levels              | 9                                                                                          |
 | Routes                    | NA                                                                                         |
-| Logical Path              | FDRE/C-(3)-LUT2-(1)-CARRY4-CARRY4-CARRY4-CARRY4-DSP48E1-(1)-DSP48E1-LUT1-(1)-CARRY4-FDRE/D |
+| Logical Path              | FDRE/C-(2)-LUT2-(1)-CARRY4-CARRY4-CARRY4-CARRY4-DSP48E1-(1)-DSP48E1-LUT1-(1)-CARRY4-FDRE/D |
 | Start Point Clock         | clk_out1_clk_wiz_0                                                                         |
 | End Point Clock           | clk_out1_clk_wiz_0                                                                         |
 | DSP Block                 | Comb                                                                                       |
@@ -43,13 +43,13 @@ Table of Contents
 | Config Crossings          | 0                                                                                          |
 | SLR Crossings             | 0                                                                                          |
 | PBlocks                   | 0                                                                                          |
-| High Fanout               | 3                                                                                          |
+| High Fanout               | 2                                                                                          |
 | ASYNC REG                 | 0                                                                                          |
 | Dont Touch                | 0                                                                                          |
 | Mark Debug                | 0                                                                                          |
 | Start Point Pin Primitive | FDRE/C                                                                                     |
 | End Point Pin Primitive   | FDRE/D                                                                                     |
-| Start Point Pin           | k_r_reg[1]/C                                                                               |
+| Start Point Pin           | g_r_reg[1]/C                                                                               |
 | End Point Pin             | divisor_tdata_reg[25]/D                                                                    |
 +---------------------------+--------------------------------------------------------------------------------------------+
 * Bounding box calculated as % of dimensions for the target device (188, 300)
